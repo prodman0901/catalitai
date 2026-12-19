@@ -11,7 +11,7 @@ export const SITE = {
   description:
     'Catalit AI is a technology and product engineering company building AI solutions, custom software, digital products and enterprise and government technology projects.',
   // Contact – driven by env vars so nothing is hard-coded in the repo.
-  email: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || 'hello@catalitai.com', // PLACEHOLDER: confirm mailbox exists
+  email: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || 'catalit.global@gmail.com',
   phone: (import.meta.env.VITE_CONTACT_PHONE as string | undefined) || '',
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || '',
   allowAttachments: import.meta.env.VITE_FORM_ALLOW_ATTACHMENTS === 'true',

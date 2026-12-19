@@ -1,34 +1,30 @@
-import { Mail, Phone, MapPin, Clock } from 'lucide-react'
+import { Mail, Phone, MapPin, Clock, MessageCircle } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { PageHero, Placeholder } from '../components/ui'
-import { ContactForm } from '../components/ContactForm'
+import { Button, PageHero, Placeholder } from '../components/ui'
 import { SITE } from '../config/site'
 
 export default function Contact() {
   return (
     <>
       <Seo meta={PAGES[5]} />
-      <PageHero eyebrow="Contact" title={<>Discuss your <span className="accent">project.</span></>} lead="Tell us what you are trying to build or solve — a startup MVP, an enterprise platform, an AI initiative or a government tender. We will respond with practical next steps." />
-      <section className="bg-white py-16 sm:py-24">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7"><ContactForm /></div>
-          <aside className="lg:col-span-5" aria-label="Other ways to reach us">
-            <div className="rounded-3xl bg-midnight-900 p-8 text-white">
-              <h2 className="text-xl font-semibold">Prefer to reach out directly?</h2>
-              <ul className="mt-6 space-y-5 text-sm">
-                <li className="flex gap-3"><Mail className="mt-0.5 size-5 text-volt-300" aria-hidden /><div><p className="text-white/50">Email</p><a className="hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></div></li>
-                <li className="flex gap-3"><Phone className="mt-0.5 size-5 text-volt-300" aria-hidden /><div><p className="text-white/50">Phone</p>{SITE.phone ? <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a> : <Placeholder tone="dark">phone number</Placeholder>}</div></li>
-                <li className="flex gap-3"><MapPin className="mt-0.5 size-5 text-volt-300" aria-hidden /><div><p className="text-white/50">Office</p><Placeholder tone="dark">registered office address</Placeholder></div></li>
-                <li className="flex gap-3"><Clock className="mt-0.5 size-5 text-volt-300" aria-hidden /><div><p className="text-white/50">Business hours</p><Placeholder tone="dark">business hours &amp; time zone</Placeholder></div></li>
-              </ul>
+      <PageHero eyebrow="Contact" title={<>Let's discuss your <span className="accent">project.</span></>} lead="Chat with our project assistant, or reach us directly.">
+        <Button to="/contact" variant="primary" arrow={false}><MessageCircle className="size-4" aria-hidden />Start a project chat</Button>
+      </PageHero>
+      <section className="bg-white py-14 sm:py-20">
+        <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { i: Mail, k: 'Email', v: <a className="break-all hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> },
+            { i: Phone, k: 'Phone', v: SITE.phone ? <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a> : <Placeholder>phone number</Placeholder> },
+            { i: MapPin, k: 'Office', v: <Placeholder>registered office address</Placeholder> },
+            { i: Clock, k: 'Hours', v: <Placeholder>business hours</Placeholder> },
+          ].map(({ i: Icon, k, v }) => (
+            <div key={k} className="rounded-3xl border border-mist-200 p-6">
+              <Icon className="size-5 text-volt-600" aria-hidden /><p className="mt-5 text-sm text-mist-500">{k}</p><p className="mt-1 text-[15px]">{v}</p>
             </div>
-            <div className="mt-5 rounded-3xl border border-mist-200 p-8">
-              <h2 className="text-lg font-semibold">Government departments &amp; prime contractors</h2>
-              <p className="mt-2 text-sm leading-relaxed text-mist-600">Select <strong>Government tender / RFP</strong> as the project type and include any tender reference, deadline and scope summary.</p>
-            </div>
-          </aside>
+          ))}
         </div>
+        <p className="container-x mt-8 text-sm text-mist-600">Government departments and prime contractors: choose <strong>Government tender / RFP</strong> in the chat and include any tender reference.</p>
       </section>
     </>
   )

@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { Button, Reveal, SectionHeading, contactLink } from '../components/ui'
+import { Button, Reveal, SectionHeading } from '../components/ui'
+import { useChat } from '../components/ChatContext'
 import { Spotlight } from '../components/Spotlight'
 import { HeroVisual } from '../components/HeroVisual'
 import { PILLARS } from '../data/pillars'
@@ -40,6 +41,7 @@ function Process() {
 }
 
 export default function Home() {
+  const chat = useChat()
   return (
     <>
       <Seo meta={PAGES[0]} />
@@ -132,7 +134,7 @@ export default function Home() {
             <h2 className="text-4xl text-white sm:text-6xl">Have a project <span className="accent">in mind?</span></h2>
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               {PROJECT_TYPES.slice(0, 8).map((t) => (
-                <Link key={t} to={contactLink(t)} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/70 transition-all hover:border-volt-300 hover:bg-white/5 hover:text-white">{t}</Link>
+                <button key={t} onClick={() => chat.open(t)} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/70 transition-all hover:border-volt-300 hover:bg-white/5 hover:text-white">{t}</button>
               ))}
             </div>
             <div className="mt-10"><Button to="/contact" variant="primary">Discuss Your Project</Button></div>

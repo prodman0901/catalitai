@@ -54,23 +54,27 @@ npm run preview
 
 > `VITE_*` values are bundled into the public site. Never put private keys there.
 
-## Contact form — integration required
+## Project chat (replaces the contact form)
 
-GitHub Pages is static; it cannot receive form posts. The form therefore works in two modes:
+Every "Discuss / Start a project" button opens a small floating chat window (`ProjectChat`). It is a **scripted, guided intake**, not an AI: it asks
+project type, name, organization, email, description, and optional timeline, budget and phone, validates answers, shows a review summary, and sends
+**only after the visitor confirms**. The contact details page (`/contact`) lists the direct email and details.
 
-1. **With `VITE_FORM_ENDPOINT`** (e.g. a Formspree/Basin/Getform form URL, or your own serverless endpoint): the form POSTs there, with a honeypot field, loading/success/error states and a visible email fallback on failure.
-2. **Without it (current default):** submitting opens a pre-filled `mailto:` to `VITE_CONTACT_EMAIL`. Nothing pretends to be sent.
+GitHub Pages is static and cannot receive submissions, so delivery works in two modes:
 
-Attachments appear only when `VITE_FORM_ALLOW_ATTACHMENTS=true`, and only work if your provider supports uploads on your plan. For tenders and sensitive documents, prefer a secure upload channel you control.
-`hello@catalitai.com` is a **placeholder** — create that mailbox or change the variable.
+1. **With `VITE_FORM_ENDPOINT`** (a Formspree/Basin/Getform URL, or your own serverless endpoint): the answers are POSTed there, with success and error states.
+   Create the form in the provider with notifications going to `catalit.global@gmail.com`, then add the URL as a repository variable.
+2. **Without it (current default):** Send opens the visitor's email app with a pre-filled message to `catalit.global@gmail.com`. It does not pretend to be sent.
+
+The brand email is `VITE_CONTACT_EMAIL` (defaults to `catalit.global@gmail.com`). Attachments are not collected in the chat; ask senders to reply with files.
 
 ## Analytics & conversion tracking
-Optional, cookieless (Plausible or Umami). Set `VITE_ANALYTICS_*`. Events: `cta_click` (every CTA button, with label/page), `form_start`, `form_submit`, `form_error`. Nothing loads when unconfigured.
+Optional, cookieless (Plausible or Umami). Set `VITE_ANALYTICS_*`. Events: `cta_click` (every CTA button, with label/page), `chat_start`, `chat_submit`, `chat_error`. Nothing loads when unconfigured.
 
 ## Remaining configuration checklist
-- [ ] Confirm/replace the contact email, phone, address, business hours.
+- [ ] Add phone, address and business hours (email is set).
 - [ ] Provide verified company/registration details (About, Government pages) — or leave the placeholders.
-- [ ] Set up the form endpoint.
+- [ ] Set up the form endpoint so chats are delivered without the visitor's email app.
 - [ ] Configure DNS and enable HTTPS.
 - [ ] Add analytics provider; submit `sitemap.xml` to Google Search Console.
 - [ ] Replace text logo with official asset if/when available; add LinkedIn URL.

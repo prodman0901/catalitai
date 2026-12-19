@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { useChat } from './ChatContext'
 
 type Variant = 'primary' | 'secondary' | 'ghost-dark' | 'ghost-light'
 const VARIANTS: Record<Variant, string> = {
@@ -25,6 +26,11 @@ export function Button({
     </>
   )
   const cta = typeof children === 'string' ? children : undefined
+  const chat = useChat()
+  if (to?.startsWith('/contact')) {
+    const type = new URLSearchParams(to.split('?')[1] ?? '').get('type') ?? undefined
+    return <button type="button" onClick={() => chat.open(type)} className={cls} data-cta={cta}>{inner}</button>
+  }
   if (to) return <Link to={to} className={cls} data-cta={cta}>{inner}</Link>
   if (href) return <a href={href} className={cls} data-cta={cta}>{inner}</a>
   return <button type={type ?? 'button'} onClick={onClick} disabled={disabled} className={cls} data-cta={type === 'submit' ? undefined : cta}>{inner}</button>

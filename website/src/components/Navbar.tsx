@@ -5,11 +5,14 @@ import { Menu, X } from 'lucide-react'
 import { NAV } from '../config/site'
 import { Logo } from './Logo'
 import { Button } from './ui'
+import { useChat } from './ChatContext'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
+  const chat = useChat()
+  useEffect(() => { if (chat.isOpen) setOpen(false) }, [chat.isOpen])
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
