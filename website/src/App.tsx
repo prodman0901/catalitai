@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/ScrollProgress'
@@ -35,6 +36,7 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Suspense fallback={<div className="min-h-screen bg-midnight-900" />}>
+         <motion.div key={useLocation().pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -44,6 +46,7 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+         </motion.div>
         </Suspense>
       </main>
       <Footer />

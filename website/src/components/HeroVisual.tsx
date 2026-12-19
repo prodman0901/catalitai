@@ -9,6 +9,7 @@ const pt = (a: number, r: number) => ({ x: C.x + r * Math.cos((a * Math.PI) / 18
 /** Interactive constellation: three pillars around a single engineering core. */
 export function HeroVisual() {
   const [active, setActive] = useState<PillarId | null>(null)
+  const [ripples, setRipples] = useState<number[]>([])
   const reduce = useReducedMotion()
 
   return (
@@ -66,7 +67,12 @@ export function HeroVisual() {
           )
         })}
 
-        <motion.g animate={reduce ? undefined : { scale: [1, 1.04, 1] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} style={{ transformOrigin: `${C.x}px ${C.y}px` }}>
+        {ripples.map((k) => (
+          <motion.circle key={k} cx={C.x} cy={C.y} fill="none" stroke="#8fb3ff" strokeWidth="2" initial={{ r: 56, opacity: 0.8 }} animate={{ r: 300, opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }} onAnimationComplete={() => setRipples((r) => r.filter((x) => x !== k))} />
+        ))}
+        <motion.g role="button" tabIndex={0} aria-label="Catalit engineering core. Activate for a pulse." className="cursor-pointer outline-none"
+          onClick={() => setRipples((r) => [...r, Date.now()])} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setRipples((r) => [...r, Date.now()])}
+          animate={reduce ? undefined : { scale: [1, 1.04, 1] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} style={{ transformOrigin: `${C.x}px ${C.y}px` }}>
           <circle cx={C.x} cy={C.y} r="46" fill="url(#coreFill)" />
           <circle cx={C.x} cy={C.y} r="56" fill="none" stroke="#fff" strokeOpacity=".25" />
           <text x={C.x} y={C.y - 2} textAnchor="middle" fontSize="15" fontWeight="600" fill="#fff" fontFamily="Geist Variable, sans-serif">Catalit</text>

@@ -7,11 +7,18 @@ import { PAGES } from '../config/seo'
 import { Button, Reveal, SectionHeading } from '../components/ui'
 import { useChat } from '../components/ChatContext'
 import { Spotlight } from '../components/Spotlight'
+import { NetworkCanvas } from '../components/NetworkCanvas'
+import { CycleWord } from '../components/CycleWord'
+import { Magnetic } from '../components/Magnetic'
+import { PillarArt } from '../components/PillarArt'
+import { IdeaLab } from '../components/IdeaLab'
 import { HeroVisual } from '../components/HeroVisual'
 import { PILLARS } from '../data/pillars'
 import { PROCESS, PROJECT_TYPES } from '../data/process'
 import { INDUSTRIES } from '../data/industries'
 import { icon } from '../components/icons'
+
+function StepIcon({ name }: { name: string }) { const I = icon(name); return <I className="size-9" /> }
 
 function Process() {
   const [i, setI] = useState(0)
@@ -27,13 +34,23 @@ function Process() {
           </button>
         ))}
       </div>
-      <div className="mt-10 min-h-[9rem]" aria-live="polite">
-        <AnimatePresence mode="wait">
-          <motion.p key={s.n} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
-            className="max-w-3xl text-3xl leading-[1.15] text-white sm:text-5xl">
-            {s.text.replace(/\.$/, '')}<span className="accent">.</span>
-          </motion.p>
-        </AnimatePresence>
+      <div className="mt-10 flex min-h-[9rem] items-center justify-between gap-8">
+        <div aria-live="polite" className="flex-1">
+          <AnimatePresence mode="wait">
+            <motion.p key={s.n} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
+              className="max-w-3xl text-3xl leading-[1.15] text-white sm:text-5xl">
+              {s.text.replace(/\.$/, '')}<span className="accent">.</span>
+            </motion.p>
+          </AnimatePresence>
+        </div>
+        <div className="relative hidden size-32 shrink-0 place-items-center sm:grid" aria-hidden>
+          <span className="absolute inset-0 rounded-full border border-dashed border-volt-300/40 motion-safe:[animation:spin-slow_18s_linear_infinite]" />
+          <AnimatePresence mode="wait">
+            <motion.span key={s.n} initial={{ scale: 0.5, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} exit={{ scale: 0.5, opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 18 }} className="grid size-20 place-items-center rounded-full bg-white/10 text-volt-300 ring-1 ring-white/15">
+              <StepIcon name={s.icon} />
+            </motion.span>
+          </AnimatePresence>
+        </div>
       </div>
       <div className="mt-6 h-px w-full bg-white/10"><motion.div className="h-px bg-gradient-to-r from-volt-500 to-ultra-400" animate={{ width: `${((i + 1) / PROCESS.length) * 100}%` }} transition={{ duration: 0.5 }} /></div>
     </div>
@@ -48,18 +65,19 @@ export default function Home() {
 
       <section className="noise relative overflow-hidden bg-midnight-900 pt-28 sm:pt-32">
         <div className="grid-bg absolute inset-0" aria-hidden />
+        <NetworkCanvas />
         <div className="absolute -left-32 -top-40 h-[520px] w-[720px] rounded-full bg-volt-600/25 blur-[130px]" aria-hidden />
         <div className="absolute -right-40 top-40 h-[420px] w-[520px] rounded-full bg-ultra-600/25 blur-[130px]" aria-hidden />
         <div className="container-x relative grid items-center gap-8 pb-16 lg:grid-cols-12 lg:pb-24">
           <div className="lg:col-span-6">
             <p className="eyebrow mb-6 text-volt-300">Catalit AI · Technology &amp; Innovation</p>
             <h1 className="text-[2.75rem] leading-[1] text-white sm:text-6xl xl:text-[4.75rem]">
-              We turn ambitious ideas into <span className="accent">intelligent technology.</span>
+              We turn ambitious ideas into <span className="accent">intelligent</span> <CycleWord words={['technology', 'software', 'products', 'platforms']} />
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-white/60 sm:text-lg">AI, software and digital products for businesses, enterprises and government.</p>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/60 sm:text-lg">The catalyst behind AI, software and digital products for businesses, enterprises and government.</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button to="/contact" variant="primary">Discuss Your Project</Button>
-              <Button to="/services" variant="ghost-dark">Our Services</Button>
+              <Magnetic><Button to="/contact" variant="primary">Discuss Your Project</Button></Magnetic>
+              <Magnetic><Button to="/services" variant="ghost-dark">Our Services</Button></Magnetic>
             </div>
           </div>
           <div className="lg:col-span-6"><HeroVisual /></div>
@@ -72,9 +90,10 @@ export default function Home() {
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {PILLARS.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.07}>
-                <Spotlight as={Link} to={`/services#${p.id === 'build' ? 'software' : p.id === 'intelligence' ? 'ai' : 'transformation'}`} glow={`${p.accent}26`}
+                <Spotlight tilt as={Link} to={`/services#${p.id === 'build' ? 'software' : p.id === 'intelligence' ? 'ai' : 'transformation'}`} glow={`${p.accent}26`}
                   className="group flex h-full min-h-[22rem] flex-col justify-between overflow-hidden rounded-3xl border border-mist-200 bg-mist-50 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-midnight-900 hover:text-white hover:shadow-2xl">
-                  <div>
+                  <div className="relative">
+                    <div className="absolute right-0 top-0 transition-transform duration-500 group-hover:scale-110"><PillarArt id={p.id} color={p.accent} /></div>
                     <span className="eyebrow" style={{ color: p.accent }}>0{i + 1}</span>
                     <h3 className="mt-3 text-4xl">{p.label}</h3>
                     <p className="mt-3 text-sm text-mist-600 transition-colors group-hover:text-white/60">{p.title}</p>
@@ -89,6 +108,13 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-mist-50 py-20 sm:py-28">
+        <div className="container-x">
+          <Reveal><SectionHeading eyebrow="Idea lab" title={<>Pick an idea. Watch it <span className="accent-dark">take shape.</span></>} /></Reveal>
+          <Reveal className="mt-12"><IdeaLab onDiscuss={(t) => chat.open(t)} /></Reveal>
         </div>
       </section>
 

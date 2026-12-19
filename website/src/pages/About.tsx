@@ -15,8 +15,20 @@ export default function About() {
     <>
       <Seo meta={PAGES[4]} />
       <PageHero eyebrow="About" title={<>A partner that <span className="accent">builds what it promises.</span></>} lead="Catalit AI is a technology and product engineering company. We turn ideas and requirements into working digital products." />
-      <section className="bg-white py-16 sm:py-24">
-        <div className="container-x grid gap-4 sm:grid-cols-2">
+      <section className="bg-white pt-16 sm:pt-24">
+        <div className="container-x">
+          <Reveal>
+            <div className="noise relative overflow-hidden rounded-3xl bg-midnight-900 p-8 text-white sm:p-12">
+              <div className="absolute -right-20 -top-20 size-72 rounded-full bg-ultra-600/30 blur-[90px]" aria-hidden />
+              <p className="eyebrow relative text-volt-300">The name</p>
+              <p className="relative mt-4 text-4xl sm:text-6xl">Cata<span className="accent">lyst</span> + <span className="accent">lit</span></p>
+              <p className="relative mt-5 max-w-xl text-white/65">We act as the catalyst that sparks an idea, and we build the products that shine.</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="bg-white pb-16 pt-4 sm:pb-24">
+        <div className="container-x mt-4 grid gap-4 sm:grid-cols-2">
           {VALUES.map(([t, d], i) => (
             <Reveal key={t} delay={(i % 2) * 0.06}>
               <Spotlight className="h-full rounded-3xl border border-mist-200 p-8 transition-all hover:-translate-y-1 hover:shadow-lg">

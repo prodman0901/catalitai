@@ -13,7 +13,7 @@ export function LogoMark({ size = 28 }: { size?: number }) {
         </linearGradient>
       </defs>
       <path d="M45 20.5A17.5 17.5 0 1 0 45 43.5" fill="none" stroke={`url(#${id})`} strokeWidth="6.5" strokeLinecap="round" />
-      <circle cx="48" cy="32" r="5" fill="#a093ff" />
+      <circle cx="48" cy="32" r="5" fill="#a093ff" className="origin-[48px_32px] motion-safe:group-hover:[animation:spark_.7s_ease-out]" />
       <circle cx="48" cy="32" r="9" fill="none" stroke="#a093ff" strokeOpacity=".35" />
     </svg>
   )
