@@ -35,11 +35,17 @@ npm run preview
 - Logo: `src/components/Logo.tsx` (text-based; swap for an official asset later).
 - Organization JSON-LD in `index.html` contains only name/URL/description. Add address, `sameAs`, etc. once verified.
 
-## Deployment (GitHub Pages + catalitai.com)
+## Deployment — free GitHub URL (current)
+
+1. Settings → Pages → Source: **GitHub Actions**; push to `main` (or run the workflow manually).
+2. The site is served at `https://prodman0901.github.io/catalitai/` (workflow sets `VITE_BASE=/catalitai/`).
+3. Canonical URLs, sitemap and Open Graph tags still point at `catalitai.com` for when the domain is connected.
+
+## Deployment — later, with catalitai.com
 
 1. Push to the `main` branch of the GitHub repository.
 2. **Settings → Pages → Source: GitHub Actions.** The workflow builds `website/` and deploys it.
-3. **Custom domain:** `website/public/CNAME` already contains `catalitai.com`. In Settings → Pages set the custom domain and, once DNS resolves, enable **Enforce HTTPS**.
+3. **Custom domain:** copy `docs/CNAME.catalitai.com` to `website/public/CNAME`, set repository variable `VITE_BASE` to `/`. In Settings → Pages set the custom domain and, once DNS resolves, enable **Enforce HTTPS**.
 4. **DNS (not assumed configured).** At your registrar:
    - Apex `catalitai.com`: `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and optional `AAAA` per GitHub docs).
    - `www`: `CNAME` → `<github-user>.github.io`.

@@ -31,6 +31,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
+          # Free github.io URL for now. When catalitai.com is connected, set repo variable VITE_BASE to "/"
+          # and add website/public/CNAME (see docs/CNAME.catalitai.com).
+          VITE_BASE: ${{ vars.VITE_BASE || '/catalitai/' }}
           # Public, non-secret configuration. Set under Settings > Secrets and variables > Actions > Variables.
           VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
           VITE_CONTACT_PHONE: ${{ vars.VITE_CONTACT_PHONE }}
