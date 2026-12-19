@@ -13,8 +13,8 @@ export function CycleWord({ words }: { words: string[] }) {
   return (
     <span className="inline-grid align-bottom" aria-label={`${words[0]}.`}>
       {words.map((w) => <span key={w} aria-hidden className="accent invisible col-start-1 row-start-1 whitespace-nowrap">{w}.</span>)}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span key={words[i]} aria-hidden className="accent col-start-1 row-start-1 whitespace-nowrap" initial={{ opacity: 0, y: '30%', filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: '-30%', filter: 'blur(6px)' }} transition={{ duration: 0.3 }}>
+      <AnimatePresence initial={false}>
+        <motion.span key={words[i]} aria-hidden className="accent col-start-1 row-start-1 whitespace-nowrap" initial={{ opacity: 0, y: '25%' }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: '-25%' }} transition={{ duration: 0.4, ease: 'easeOut' }}>
           {words[i]}.
         </motion.span>
       </AnimatePresence>
