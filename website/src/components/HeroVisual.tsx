@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { PILLARS, type PillarId } from '../data/pillars'
 
@@ -11,9 +11,12 @@ export function HeroVisual() {
   const [active, setActive] = useState<PillarId | null>(null)
   const [ripples, setRipples] = useState<number[]>([])
   const reduce = useReducedMotion()
+  const box = useRef<HTMLDivElement>(null)
+  const fine = typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches
+  const tilt = (e: React.PointerEvent) => { if (reduce || !fine || !box.current) return; const r = box.current.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; box.current.style.transform = `perspective(1100px) rotateY(${x * 9}deg) rotateX(${-y * 7}deg)` }
 
   return (
-    <div className="relative mx-auto w-full max-w-[760px]">
+    <div ref={box} onPointerMove={tilt} onPointerLeave={() => { if (box.current) box.current.style.transform = '' }} className="relative mx-auto w-full max-w-[760px] transition-transform duration-200 ease-out will-change-transform">
       <svg viewBox="60 40 640 540" role="group" aria-label="Catalit AI capability map: Build, Intelligence and Transform around one engineering core" className="h-auto w-full overflow-visible">
         <defs>
           <radialGradient id="core" cx="50%" cy="50%" r="50%">

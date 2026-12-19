@@ -44,14 +44,14 @@ export default function Services() {
                           <div>
                             <p className="max-w-md leading-relaxed text-mist-600">{s.summary}</p>
                             <ul className="mt-5 flex flex-wrap gap-2">
-                              {s.items.map((i) => <li key={i} className="rounded-full bg-mist-100 px-3 py-1 text-xs text-ink">{i}</li>)}
+                              {s.items.map((i, k) => <motion.li key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + k * 0.05 }} className="rounded-full bg-mist-100 px-3 py-1 text-xs text-ink">{i}</motion.li>)}
                             </ul>
                             <div className="mt-7"><Button to={contactLink(s.cta.type)}>{s.cta.label}</Button></div>
                           </div>
                           <div className="rounded-2xl bg-midnight-900 p-6 text-white">
                             <p className="eyebrow text-volt-300">Typical deliverables</p>
                             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-                              {s.deliverables.slice(0, 3).map((d) => <li key={d} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-volt-300" aria-hidden />{d}</li>)}
+                              {s.deliverables.slice(0, 3).map((d, k) => <motion.li key={d} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + k * 0.1 }} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-volt-300" aria-hidden />{d}</motion.li>)}
                             </ul>
                           </div>
                         </div>

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
+import { NetworkCanvas } from './NetworkCanvas'
 import type { ReactNode } from 'react'
 import { useChat } from './ChatContext'
 
@@ -81,17 +83,23 @@ export function Placeholder({ children, tone = 'light' }: { children: ReactNode;
 }
 
 export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead: ReactNode; children?: ReactNode }) {
+  const ref = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90])
+  const opacity = useTransform(scrollYProgress, [0, 0.9], [1, reduce ? 1 : 0.15])
   return (
-    <section className="noise relative overflow-hidden bg-midnight-900 pb-16 pt-32 sm:pb-20 sm:pt-40">
+    <section ref={ref} className="noise relative overflow-hidden bg-midnight-900 pb-16 pt-32 sm:pb-20 sm:pt-40">
       <div className="grid-bg absolute inset-0" aria-hidden />
+      <NetworkCanvas />
       <div className="absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-volt-600/20 blur-[120px]" aria-hidden />
       <div className="absolute -right-40 top-10 h-[360px] w-[360px] rounded-full bg-ultra-600/20 blur-[110px]" aria-hidden />
-      <div className="container-x relative">
-        <p className="eyebrow mb-5 text-volt-300">{eyebrow}</p>
-        <h1 className="max-w-4xl text-4xl leading-[1.02] text-white sm:text-5xl lg:text-[4rem]">{title}</h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">{lead}</p>
-        {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
-      </div>
+      <motion.div style={{ y, opacity }} className="container-x relative">
+        <motion.p initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="eyebrow mb-5 text-volt-300">{eyebrow}</motion.p>
+        <motion.h1 initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }} className="max-w-4xl text-4xl leading-[1.02] text-white sm:text-5xl lg:text-[4rem]">{title}</motion.h1>
+        <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">{lead}</motion.p>
+        {children && <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.32 }} className="mt-9 flex flex-wrap gap-3">{children}</motion.div>}
+      </motion.div>
     </section>
   )
 }

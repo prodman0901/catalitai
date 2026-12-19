@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
@@ -59,17 +59,23 @@ function Process() {
 
 export default function Home() {
   const chat = useChat()
+  const heroRef = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 140])
+  const visY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 60])
+  const fade = useTransform(scrollYProgress, [0, 0.85], [1, reduce ? 1 : 0.1])
   return (
     <>
       <Seo meta={PAGES[0]} />
 
-      <section className="noise relative flex min-h-[100svh] items-center overflow-hidden bg-midnight-900 pb-10 pt-28 sm:pt-32">
+      <section ref={heroRef} className="noise relative flex min-h-[100svh] items-center overflow-hidden bg-midnight-900 pb-10 pt-28 sm:pt-32">
         <div className="grid-bg absolute inset-0" aria-hidden />
         <NetworkCanvas />
         <div className="absolute -left-32 -top-40 h-[520px] w-[720px] rounded-full bg-volt-600/25 blur-[130px]" aria-hidden />
         <div className="absolute -right-40 top-40 h-[420px] w-[520px] rounded-full bg-ultra-600/25 blur-[130px]" aria-hidden />
         <div className="container-x relative grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <motion.div style={{ y: copyY, opacity: fade }} className="lg:col-span-6">
             <p className="eyebrow mb-6 text-volt-300">Catalit AI · Technology &amp; Innovation</p>
             <h1 className="text-[2.75rem] leading-[1] text-white sm:text-6xl xl:text-[4.75rem]">
               We turn ambitious ideas into <span className="accent">intelligent</span> <CycleWord words={['technology', 'software', 'products', 'platforms']} />
@@ -79,8 +85,8 @@ export default function Home() {
               <Magnetic><Button to="/contact" variant="primary">Discuss Your Project</Button></Magnetic>
               <Magnetic><Button to="/services" variant="ghost-dark">Our Services</Button></Magnetic>
             </div>
-          </div>
-          <div className="lg:col-span-6"><HeroVisual /></div>
+          </motion.div>
+          <motion.div style={{ y: visY, opacity: fade }} className="lg:col-span-6"><HeroVisual /></motion.div>
         </div>
       </section>
 

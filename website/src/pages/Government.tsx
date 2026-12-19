@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { Landmark, Code2, Globe, Smartphone, Workflow, Server, FileText, Handshake } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
@@ -13,6 +15,9 @@ const AREAS = [
 const STEPS = ['Share the requirement', 'Fit assessment', 'Solution & response', 'Delivery & reporting']
 
 export default function Government() {
+  const stepsRef = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({ target: stepsRef, offset: ['start 75%', 'end 55%'] })
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 25 })
   return (
     <>
       <Seo meta={PAGES[3]} />
@@ -40,9 +45,14 @@ export default function Government() {
             <div className="mt-8"><Button to={contactLink('Government tender / RFP')} variant="primary">Discuss a Government Project</Button></div>
           </Reveal>
           <Reveal delay={0.1}>
-            <ol className="divide-y divide-white/10 border-y border-white/10">
+            <ol ref={stepsRef} className="relative pl-8">
+              <span className="absolute bottom-3 left-0 top-3 w-px bg-white/10" aria-hidden />
+              <motion.span style={{ scaleY: fill }} className="absolute bottom-3 left-0 top-3 w-px origin-top bg-gradient-to-b from-volt-400 to-ultra-400" aria-hidden />
               {STEPS.map((t, i) => (
-                <li key={t} className="flex items-baseline gap-5 py-5 text-xl text-white"><span className="font-mono text-xs text-volt-300">0{i + 1}</span>{t}</li>
+                <li key={t} className="relative flex items-baseline gap-5 py-6 text-xl text-white">
+                  <span className="absolute -left-[37px] top-[2.1rem] size-2.5 rounded-full bg-midnight-900 ring-2 ring-volt-400" aria-hidden />
+                  <span className="font-mono text-xs text-volt-300">0{i + 1}</span>{t}
+                </li>
               ))}
             </ol>
           </Reveal>

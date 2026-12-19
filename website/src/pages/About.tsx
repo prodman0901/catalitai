@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
 import { Button, PageHero, Placeholder, Reveal, contactLink } from '../components/ui'
@@ -11,6 +12,7 @@ const VALUES = [
 ]
 
 export default function About() {
+  const reduce = useReducedMotion()
   return (
     <>
       <Seo meta={PAGES[4]} />
@@ -21,7 +23,7 @@ export default function About() {
             <div className="noise relative overflow-hidden rounded-3xl bg-midnight-900 p-8 text-white sm:p-12">
               <div className="absolute -right-20 -top-20 size-72 rounded-full bg-ultra-600/30 blur-[90px]" aria-hidden />
               <p className="eyebrow relative text-volt-300">The name</p>
-              <p className="relative mt-4 text-4xl sm:text-6xl">Cata<span className="accent">lyst</span> + <span className="accent">lit</span></p>
+              <p className="relative mt-4 text-4xl sm:text-6xl">Cata<span className="accent">lyst</span> + <motion.span className="accent inline-block" initial={reduce ? false : { opacity: 0.3, textShadow: '0 0 0px #a9bfff' }} whileInView={{ opacity: 1, textShadow: '0 0 32px #a9bfff, 0 0 8px #a9bfff88' }} viewport={{ once: true }} transition={{ duration: 1.3, delay: 0.5 }}>lit</motion.span></p>
               <p className="relative mt-5 max-w-xl text-white/65">We act as the catalyst that sparks an idea, and we build the products that shine.</p>
             </div>
           </Reveal>

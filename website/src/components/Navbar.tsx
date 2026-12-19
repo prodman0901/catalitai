@@ -10,13 +10,22 @@ import { useChat } from './ChatContext'
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const { pathname } = useLocation()
   const chat = useChat()
   useEffect(() => { if (chat.isOpen) setOpen(false) }, [chat.isOpen])
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12)
+    let last = window.scrollY
+    const on = () => {
+      const y = window.scrollY
+      setScrolled(y > 12)
+      if (y <= 160) setHidden(false)
+      else if (y > last + 4) setHidden(true)
+      else if (y < last - 4) setHidden(false)
+      last = y
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
@@ -32,7 +41,7 @@ export function Navbar() {
     `rounded-full px-3.5 py-2 text-[13.5px] transition-colors ${isActive ? 'bg-white/10 text-white' : 'text-white/65 hover:text-white'}`
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || open ? 'border-b border-white/10 bg-midnight-900/92 backdrop-blur-xl' : 'border-b border-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 focus-within:translate-y-0 ${hidden && !open ? '-translate-y-full ' : ''}${scrolled || open ? 'border-b border-white/10 bg-midnight-900/92 backdrop-blur-xl' : 'border-b border-transparent'}`}>
       <div className="container-x flex h-[68px] items-center justify-between">
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
