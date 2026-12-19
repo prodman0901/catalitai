@@ -1,0 +1,9 @@
+{
+  "_note": "Candidate public procurement sources to EVALUATE. For each: check terms of use / robots.txt, and prefer official feeds, APIs, RSS or email alerts over scraping. Nothing here is enabled yet.",
+  "sources": [
+    { "name": "Central Public Procurement Portal", "url": "https://eprocure.gov.in/", "enabled": false, "access": "to evaluate" },
+    { "name": "Government e-Marketplace (GeM)", "url": "https://gem.gov.in/", "enabled": false, "access": "to evaluate" },
+    { "name": "Karnataka e-Procurement", "url": "https://eproc.karnataka.gov.in/", "enabled": false, "access": "to evaluate" },
+    { "name": "Government eTender portal", "url": "https://etenders.gov.in/", "enabled": false, "access": "to evaluate" }
+  ]
+}

@@ -1,0 +1,91 @@
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import type { ReactNode } from 'react'
+
+type Variant = 'primary' | 'secondary' | 'ghost-dark' | 'ghost-light'
+const VARIANTS: Record<Variant, string> = {
+  primary: 'bg-white text-midnight-900 hover:bg-volt-300/90 shadow-[0_0_0_1px_rgb(255_255_255/.1)]',
+  secondary: 'bg-gradient-to-b from-volt-500 to-volt-600 text-white hover:from-volt-400 hover:to-volt-500 shadow-[0_8px_24px_-8px_rgb(61_123_255/.6)]',
+  'ghost-dark': 'text-white ring-1 ring-white/20 hover:bg-white/10',
+  'ghost-light': 'text-ink ring-1 ring-ink/15 hover:bg-ink/5',
+}
+
+export function Button({
+  to, href, variant = 'secondary', children, arrow = true, className = '', type, onClick, disabled,
+}: {
+  to?: string; href?: string; variant?: Variant; children: ReactNode; arrow?: boolean
+  className?: string; type?: 'button' | 'submit'; onClick?: () => void; disabled?: boolean
+}) {
+  const cls = `group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 disabled:opacity-60 disabled:pointer-events-none ${VARIANTS[variant]} ${className}`
+  const inner = (
+    <>
+      {children}
+      {arrow && <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />}
+    </>
+  )
+  const cta = typeof children === 'string' ? children : undefined
+  if (to) return <Link to={to} className={cls} data-cta={cta}>{inner}</Link>
+  if (href) return <a href={href} className={cls} data-cta={cta}>{inner}</a>
+  return <button type={type ?? 'button'} onClick={onClick} disabled={disabled} className={cls} data-cta={type === 'submit' ? undefined : cta}>{inner}</button>
+}
+
+export const contactLink = (type?: string) => (type ? `/contact?type=${encodeURIComponent(type)}` : '/contact')
+
+export function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  const reduce = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+export function SectionHeading({
+  eyebrow, title, lead, tone = 'light', align = 'left',
+}: { eyebrow: string; title: ReactNode; lead?: ReactNode; tone?: 'light' | 'dark'; align?: 'left' | 'center' }) {
+  const dark = tone === 'dark'
+  return (
+    <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
+      <p className={`eyebrow mb-4 ${dark ? 'text-volt-300' : 'text-volt-600'}`}>{eyebrow}</p>
+      <h2 className={`text-3xl font-semibold leading-[1.08] sm:text-4xl lg:text-5xl ${dark ? 'text-white' : 'text-ink'}`}>{title}</h2>
+      {lead && <p className={`mt-5 text-base leading-relaxed sm:text-lg ${dark ? 'text-white/65' : 'text-mist-600'}`}>{lead}</p>}
+    </div>
+  )
+}
+
+/** Marks content the company must supply before launch. Never invent facts in its place. */
+export function Placeholder({ children, tone = 'light' }: { children: ReactNode; tone?: 'light' | 'dark' }) {
+  return (
+    <span
+      title="Editable placeholder – replace with verified company information"
+      className={`inline rounded-md border border-dashed px-2 py-0.5 font-mono text-[12px] ${
+        tone === 'dark' ? 'border-ultra-400/50 bg-ultra-500/10 text-ultra-300' : 'border-ultra-500/50 bg-ultra-500/10 text-ultra-600'
+      }`}
+    >
+      [{children}]
+    </span>
+  )
+}
+
+export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead: ReactNode; children?: ReactNode }) {
+  return (
+    <section className="noise relative overflow-hidden bg-midnight-900 pb-20 pt-36 sm:pb-24 sm:pt-44">
+      <div className="grid-bg absolute inset-0" aria-hidden />
+      <div className="absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-volt-600/20 blur-[120px]" aria-hidden />
+      <div className="absolute -right-40 top-10 h-[360px] w-[360px] rounded-full bg-ultra-600/20 blur-[110px]" aria-hidden />
+      <div className="container-x relative">
+        <p className="eyebrow mb-5 text-volt-300">{eyebrow}</p>
+        <h1 className="max-w-4xl text-4xl font-semibold leading-[1.04] text-white sm:text-5xl lg:text-6xl">{title}</h1>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">{lead}</p>
+        {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Growth Engine: private data must never be committed to a public repository
+data/leads/
+data/tenders/
+data/reports/
+growth-engine/**/secrets*
+*.tsbuildinfo
