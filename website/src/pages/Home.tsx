@@ -63,12 +63,12 @@ export default function Home() {
     <>
       <Seo meta={PAGES[0]} />
 
-      <section className="noise relative overflow-hidden bg-midnight-900 pt-28 sm:pt-32">
+      <section className="noise relative flex min-h-[100svh] items-center overflow-hidden bg-midnight-900 pb-10 pt-28 sm:pt-32">
         <div className="grid-bg absolute inset-0" aria-hidden />
         <NetworkCanvas />
         <div className="absolute -left-32 -top-40 h-[520px] w-[720px] rounded-full bg-volt-600/25 blur-[130px]" aria-hidden />
         <div className="absolute -right-40 top-40 h-[420px] w-[520px] rounded-full bg-ultra-600/25 blur-[130px]" aria-hidden />
-        <div className="container-x relative grid items-center gap-8 pb-16 lg:grid-cols-12 lg:pb-24">
+        <div className="container-x relative grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="eyebrow mb-6 text-volt-300">Catalit AI · Technology &amp; Innovation</p>
             <h1 className="text-[2.75rem] leading-[1] text-white sm:text-6xl xl:text-[4.75rem]">
