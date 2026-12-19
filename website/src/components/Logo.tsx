@@ -23,7 +23,7 @@ export function Logo({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
   return (
     <Link to="/" aria-label="Catalit AI home" className="group inline-flex items-center gap-2.5">
       <LogoMark />
-      <span className={`font-display text-[19px] font-semibold tracking-tight ${tone === 'dark' ? 'text-white' : 'text-ink'}`}>
+      <span className={`text-[19px] font-medium tracking-tight ${tone === 'dark' ? 'text-white' : 'text-ink'}`}>
         catalit<span className="text-ultra-400">.</span>
         <span className={tone === 'dark' ? 'text-volt-300' : 'text-volt-600'}>ai</span>
       </span>

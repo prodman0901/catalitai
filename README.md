@@ -4,7 +4,7 @@ Corporate website for **Catalit AI** (`catalitai.com`) plus planning for the int
 
 ```
 website/         React + Vite + TypeScript + Tailwind v4 site (deployed to GitHub Pages)
-growth-engine/   Placeholder folders for future automation engines (not implemented)
+growth-engine/   Minimal Growth OS CLI (tenders, leads, content queue, weekly report)
 config/          Keyword / source config for future engines
 docs/GROWTH_OS.md  Growth system plan, phasing and guardrails
 .github/workflows/deploy.yml  Build + deploy website to GitHub Pages

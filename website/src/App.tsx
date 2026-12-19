@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { ScrollProgress } from './components/ScrollProgress'
 import Home from './pages/Home'
 
 const Services = lazy(() => import('./pages/Services'))
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+      <ScrollProgress />
       <ScrollManager />
       <Navbar />
       <main id="main">

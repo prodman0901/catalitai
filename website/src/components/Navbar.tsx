@@ -62,7 +62,7 @@ export function Navbar() {
             <nav aria-label="Mobile" className="container-x flex flex-col gap-1 pt-6">
               {NAV.map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.to === '/'}
-                  className={({ isActive }) => `border-b border-white/10 py-4 font-display text-2xl ${isActive ? 'text-white' : 'text-white/60'}`}>
+                  className={({ isActive }) => `border-b border-white/10 py-4 text-2xl ${isActive ? 'text-white' : 'text-white/60'}`}>
                   {n.label}
                 </NavLink>
               ))}

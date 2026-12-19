@@ -1,215 +1,141 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ShieldCheck, Layers, Eye, FileCheck2, Wrench, MessagesSquare } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
 import { Button, Reveal, SectionHeading, contactLink } from '../components/ui'
+import { Spotlight } from '../components/Spotlight'
 import { HeroVisual } from '../components/HeroVisual'
-import { Marquee } from '../components/Marquee'
-import { PillarExplorer } from '../components/PillarExplorer'
-import { ProcessTimeline } from '../components/ProcessTimeline'
-import { SERVICES } from '../data/services'
-import { INDUSTRIES } from '../data/industries'
-import { AUDIENCES, PROJECT_TYPES } from '../data/process'
-import { icon } from '../components/icons'
 import { PILLARS } from '../data/pillars'
+import { PROCESS, PROJECT_TYPES } from '../data/process'
+import { INDUSTRIES } from '../data/industries'
+import { icon } from '../components/icons'
 
-const WHY = [
-  { icon: Layers, t: 'One partner, end to end', d: 'Strategy, design, engineering, deployment and support under a single accountable team.' },
-  { icon: ShieldCheck, t: 'Enterprise-ready discipline', d: 'Documented architecture, security-minded engineering and structured delivery governance.' },
-  { icon: Wrench, t: 'Built to be maintained', d: 'Clean, tested code and handover documentation so you are never locked in.' },
-  { icon: Eye, t: 'Transparent by default', d: 'Clear scope, regular progress visibility and honest conversations about trade-offs.' },
-  { icon: FileCheck2, t: 'Procurement-aware', d: 'Comfortable working to formal RFP specifications, compliance documentation and reporting.' },
-  { icon: MessagesSquare, t: 'Practical AI, not hype', d: 'We apply AI where it measurably helps and say so plainly where it does not.' },
-]
+function Process() {
+  const [i, setI] = useState(0)
+  const s = PROCESS[i]
+  return (
+    <div>
+      <div role="tablist" aria-label="Delivery process" className="flex flex-wrap gap-2">
+        {PROCESS.map((p, idx) => (
+          <button key={p.n} role="tab" aria-selected={idx === i} onClick={() => setI(idx)} onMouseEnter={() => setI(idx)}
+            className={`relative rounded-full px-4 py-2 text-sm transition-colors ${idx === i ? 'text-midnight-900' : 'text-white/60 hover:text-white'}`}>
+            {idx === i && <motion.span layoutId="proc" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+            <span className="relative"><span className="mr-1.5 font-mono text-[11px] opacity-60">{p.n}</span>{p.title}</span>
+          </button>
+        ))}
+      </div>
+      <div className="mt-10 min-h-[9rem]" aria-live="polite">
+        <AnimatePresence mode="wait">
+          <motion.p key={s.n} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
+            className="max-w-3xl text-3xl leading-[1.15] text-white sm:text-5xl">
+            {s.text.replace(/\.$/, '')}<span className="accent">.</span>
+          </motion.p>
+        </AnimatePresence>
+      </div>
+      <div className="mt-6 h-px w-full bg-white/10"><motion.div className="h-px bg-gradient-to-r from-volt-500 to-ultra-400" animate={{ width: `${((i + 1) / PROCESS.length) * 100}%` }} transition={{ duration: 0.5 }} /></div>
+    </div>
+  )
+}
 
 export default function Home() {
   return (
     <>
       <Seo meta={PAGES[0]} />
 
-      {/* HERO */}
       <section className="noise relative overflow-hidden bg-midnight-900 pt-28 sm:pt-32">
         <div className="grid-bg absolute inset-0" aria-hidden />
-        <div className="absolute -top-40 -left-32 h-[520px] w-[720px] rounded-full bg-volt-600/25 blur-[130px]" aria-hidden />
+        <div className="absolute -left-32 -top-40 h-[520px] w-[720px] rounded-full bg-volt-600/25 blur-[130px]" aria-hidden />
         <div className="absolute -right-40 top-40 h-[420px] w-[520px] rounded-full bg-ultra-600/25 blur-[130px]" aria-hidden />
-        <div className="container-x relative grid items-center gap-10 pb-16 lg:grid-cols-12 lg:pb-24">
+        <div className="container-x relative grid items-center gap-8 pb-16 lg:grid-cols-12 lg:pb-24">
           <div className="lg:col-span-6">
-            <p className="eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-volt-300">
-              <span className="size-1.5 rounded-full bg-volt-400" /> Catalit AI · Technology &amp; Innovation
-            </p>
-            <h1 className="text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl xl:text-[4.4rem]">
-              We turn ambitious ideas into <span className="text-gradient">intelligent technology.</span>
+            <p className="eyebrow mb-6 text-volt-300">Catalit AI · Technology &amp; Innovation</p>
+            <h1 className="text-[2.75rem] leading-[1] text-white sm:text-6xl xl:text-[4.75rem]">
+              We turn ambitious ideas into <span className="accent">intelligent technology.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
-              From custom software and AI-powered applications to enterprise platforms and government technology projects, Catalit AI helps organizations turn complex ideas into real-world solutions.
-            </p>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/60 sm:text-lg">AI, software and digital products for businesses, enterprises and government.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button to="/contact" variant="primary">Discuss Your Project</Button>
-              <Button to="/services" variant="ghost-dark">Explore Our Services</Button>
+              <Button to="/services" variant="ghost-dark">Our Services</Button>
             </div>
           </div>
           <div className="lg:col-span-6"><HeroVisual /></div>
         </div>
       </section>
-      <Marquee />
 
-      {/* WHAT WE DO */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-20 sm:py-28">
         <div className="container-x">
-          <Reveal><SectionHeading eyebrow="What we do" title={<>Three disciplines. <span className="text-gradient-dark">One engineering team.</span></>} lead="Catalit AI is a technology solutions and product engineering company. We design, build and deliver complete solutions — not isolated deliverables." /></Reveal>
-          <Reveal className="mt-14"><PillarExplorer /></Reveal>
-        </div>
-      </section>
-
-      {/* SERVICES BENTO */}
-      <section className="relative overflow-hidden bg-mist-50 py-24 sm:py-32">
-        <div className="grid-bg-light absolute inset-0" aria-hidden />
-        <div className="container-x relative">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <Reveal><SectionHeading eyebrow="Core capabilities" title="What we can build together" /></Reveal>
-            <Button to="/services" variant="ghost-light">All services</Button>
-          </div>
-          <div className="mt-14 grid gap-4 md:grid-cols-6">
-            {SERVICES.map((s, idx) => {
-              const Icon = icon(s.icon)
-              const pillar = PILLARS.find((p) => p.id === s.pillar)!
-              const span = ['md:col-span-3', 'md:col-span-3', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-6'][idx]
-              const feature = idx === 5
-              return (
-                <Reveal key={s.id} delay={idx * 0.05} className={span}>
-                  <Link to={`/services#${s.id}`} className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${feature ? 'border-transparent bg-midnight-900 text-white md:flex-row md:items-center md:gap-10 md:p-10' : 'border-mist-200 bg-white hover:border-volt-500/40'}`}>
-                    <div className={feature ? 'md:w-1/2' : ''}>
-                      <div className="flex items-center justify-between">
-                        <span className="grid size-11 place-items-center rounded-xl" style={{ background: `${pillar.accent}1f`, color: pillar.accent }}><Icon className="size-5" aria-hidden /></span>
-                        <span className="eyebrow" style={{ color: pillar.accent }}>{pillar.label}</span>
-                      </div>
-                      <h3 className={`mt-6 text-xl font-semibold ${feature ? 'sm:text-3xl' : ''}`}>{s.title}</h3>
-                      <p className={`mt-3 text-sm leading-relaxed ${feature ? 'text-white/65' : 'text-mist-600'}`}>{s.summary}</p>
-                    </div>
-                    <ul className={`mt-5 flex flex-wrap gap-2 ${feature ? 'md:mt-0 md:w-1/2' : ''}`}>
-                      {s.items.slice(0, feature ? 5 : 3).map((it) => (
-                        <li key={it} className={`rounded-full px-3 py-1 text-xs ${feature ? 'bg-white/10 text-white/80' : 'bg-mist-100 text-mist-600'}`}>{it}</li>
-                      ))}
+          <Reveal><SectionHeading eyebrow="What we do" title={<>Three disciplines, <span className="accent-dark">one team.</span></>} /></Reveal>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {PILLARS.map((p, i) => (
+              <Reveal key={p.id} delay={i * 0.07}>
+                <Spotlight as={Link} to={`/services#${p.id === 'build' ? 'software' : p.id === 'intelligence' ? 'ai' : 'transformation'}`} glow={`${p.accent}26`}
+                  className="group flex h-full min-h-[22rem] flex-col justify-between overflow-hidden rounded-3xl border border-mist-200 bg-mist-50 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-midnight-900 hover:text-white hover:shadow-2xl">
+                  <div>
+                    <span className="eyebrow" style={{ color: p.accent }}>0{i + 1}</span>
+                    <h3 className="mt-3 text-4xl">{p.label}</h3>
+                    <p className="mt-3 text-sm text-mist-600 transition-colors group-hover:text-white/60">{p.title}</p>
+                  </div>
+                  <div>
+                    <ul className="flex flex-wrap gap-2">
+                      {p.capabilities.map((c) => <li key={c} className="rounded-full bg-white px-3 py-1 text-xs text-mist-600 ring-1 ring-mist-200 transition-colors group-hover:bg-white/10 group-hover:text-white/80 group-hover:ring-white/10">{c}</li>)}
                     </ul>
-                    <ArrowUpRight className="absolute bottom-6 right-6 size-5 opacity-0 transition-all group-hover:opacity-100" aria-hidden />
-                  </Link>
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* HOW WE WORK */}
-      <section className="noise relative overflow-hidden bg-midnight-900 py-24 sm:py-32">
-        <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-ultra-600/20 blur-[120px]" aria-hidden />
-        <div className="container-x relative">
-          <Reveal><SectionHeading tone="dark" eyebrow="How we work" title="A clear path from idea to scale" lead="A structured delivery framework that keeps scope, quality and communication predictable at every stage." /></Reveal>
-          <div className="mt-16"><ProcessTimeline /></div>
-        </div>
-      </section>
-
-      {/* AUDIENCES */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="container-x">
-          <Reveal><SectionHeading eyebrow="Who we work with" title="The right starting point for every kind of project" lead="Whether you are validating an idea or responding to a formal requirement, choose the path that fits." /></Reveal>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-mist-200 bg-mist-200 sm:grid-cols-2 lg:grid-cols-5">
-            {AUDIENCES.map((a) => {
-              const Icon = icon(a.icon)
-              return (
-                <Link key={a.who} to={contactLink(a.type)} className="group flex flex-col bg-white p-6 transition-colors hover:bg-mist-50">
-                  <Icon className="size-6 text-volt-600" aria-hidden />
-                  <h3 className="mt-6 text-lg font-semibold">{a.who}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-600">{a.need}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-volt-600">{a.cta}<ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden /></span>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* INDUSTRIES */}
-      <section className="bg-mist-50 py-24 sm:py-32">
-        <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <Reveal><SectionHeading eyebrow="Industries we serve" title="Technology for organizations across sectors" /></Reveal>
-            <Button to="/industries" variant="ghost-light">View industries</Button>
-          </div>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {INDUSTRIES.map((x, idx) => {
-              const Icon = icon(x.icon)
-              return (
-                <Reveal key={x.id} delay={idx * 0.03}>
-                  <Link to={`/industries#${x.id}`} className="group flex h-full items-center gap-3 rounded-2xl border border-mist-200 bg-white p-4 transition-all hover:border-volt-500/40 hover:shadow-md">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-mist-100 text-volt-600 transition-colors group-hover:bg-volt-500 group-hover:text-white"><Icon className="size-5" aria-hidden /></span>
-                      <span className="text-sm font-medium leading-snug">{x.title}</span>
-                  </Link>
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* GOVERNMENT & ENTERPRISE */}
-      <section className="noise relative overflow-hidden bg-midnight-950 py-24 sm:py-32">
-        <div className="absolute right-0 top-0 h-[480px] w-[480px] rounded-full bg-volt-600/20 blur-[130px]" aria-hidden />
-        <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <SectionHeading tone="dark" eyebrow="Government & enterprise" title={<>Technology for institutions that <span className="text-gradient">run at scale.</span></>} lead="We welcome conversations with government departments, institutions and prime contractors about portals, platforms, mobile applications and IT implementation — including RFP, RFQ and tender-based projects." />
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button to="/government-tenders" variant="primary">Government &amp; Tenders</Button>
-              <Button to={contactLink('Government tender / RFP')} variant="ghost-dark">Discuss a Government Tender</Button>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur sm:p-8">
-              <p className="eyebrow text-volt-300">Where we can help</p>
-              <ul className="mt-5 divide-y divide-white/10">
-                {['Citizen and stakeholder portals', 'Custom software for departments and institutions', 'Mobile applications for field and public use', 'Digital transformation and legacy modernization', 'Enterprise IT implementation', 'Subcontracting and implementation partnerships'].map((t) => (
-                  <li key={t} className="flex items-center justify-between gap-4 py-3.5 text-sm text-white/80">{t}<span className="size-1.5 rounded-full bg-ultra-400" /></li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* WHY */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="container-x">
-          <Reveal><SectionHeading eyebrow="Why Catalit AI" title="Engineering substance over buzzwords" lead="What you can expect when you work with us." /></Reveal>
-          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {WHY.map((w, i) => (
-              <Reveal key={w.t} delay={i * 0.05}>
-                <w.icon className="size-6 text-ultra-600" aria-hidden />
-                <h3 className="mt-4 text-lg font-semibold">{w.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mist-600">{w.d}</p>
+                    <ArrowUpRight className="mt-6 size-5 text-mist-500 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-white" aria-hidden />
+                  </div>
+                </Spotlight>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-4 pb-4 sm:px-6">
-        <div className="noise relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-midnight-900 px-6 py-20 text-center sm:px-12 sm:py-28">
+      <section className="noise relative overflow-hidden bg-midnight-900 py-20 sm:py-28">
+        <div className="absolute -left-40 top-0 size-96 rounded-full bg-ultra-600/20 blur-[120px]" aria-hidden />
+        <div className="container-x relative">
+          <Reveal><SectionHeading tone="dark" eyebrow="How we work" title={<>Six steps, <span className="accent">no surprises.</span></>} /></Reveal>
+          <Reveal className="mt-12"><Process /></Reveal>
+        </div>
+      </section>
+
+      <section className="bg-mist-50 py-20 sm:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <SectionHeading eyebrow="Enterprise & government" title={<>Built for organizations that <span className="accent-dark">run at scale.</span></>} lead="Portals, platforms and IT implementation, including RFP and tender-based projects." />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to="/government-tenders">Government &amp; Tenders</Button>
+              <Button to="/industries" variant="ghost-light">Industries</Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+              {INDUSTRIES.map((x) => {
+                const Icon = icon(x.icon)
+                return (
+                  <li key={x.id}>
+                    <Link to={`/industries#${x.id}`} className="group flex items-center gap-3 rounded-2xl border border-mist-200 bg-white p-3.5 text-sm transition-all hover:-translate-y-0.5 hover:border-volt-500/40 hover:shadow-md">
+                      <Icon className="size-4 shrink-0 text-mist-500 transition-colors group-hover:text-volt-600" aria-hidden />{x.title}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-4 pb-4 pt-4 sm:px-6">
+        <div className="noise relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-midnight-900 px-6 py-20 text-center sm:py-28">
           <div className="grid-bg absolute inset-0" aria-hidden />
           <div className="absolute left-1/2 top-0 h-80 w-[720px] -translate-x-1/2 rounded-full bg-volt-600/30 blur-[120px]" aria-hidden />
           <div className="relative mx-auto max-w-3xl">
-            <p className="eyebrow text-volt-300">Start a project</p>
-            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">Have a project in mind? Let's talk.</h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/65">Tell us about your idea, requirement or tender. We respond with practical next steps, not a sales script.</p>
+            <h2 className="text-4xl text-white sm:text-6xl">Have a project <span className="accent">in mind?</span></h2>
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               {PROJECT_TYPES.slice(0, 8).map((t) => (
-                <Link key={t} to={contactLink(t)} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/75 transition-colors hover:border-volt-300 hover:text-white">{t}</Link>
+                <Link key={t} to={contactLink(t)} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/70 transition-all hover:border-volt-300 hover:bg-white/5 hover:text-white">{t}</Link>
               ))}
             </div>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Button to="/contact" variant="primary">Discuss Your Project</Button>
-              <Button to="/contact" variant="ghost-dark">Request a Consultation</Button>
-            </div>
+            <div className="mt-10"><Button to="/contact" variant="primary">Discuss Your Project</Button></div>
           </div>
         </div>
       </section>

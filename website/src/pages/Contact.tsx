@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <>
       <Seo meta={PAGES[5]} />
-      <PageHero eyebrow="Contact" title={<>Discuss your <span className="text-gradient">project.</span></>} lead="Tell us what you are trying to build or solve — a startup MVP, an enterprise platform, an AI initiative or a government tender. We will respond with practical next steps." />
+      <PageHero eyebrow="Contact" title={<>Discuss your <span className="accent">project.</span></>} lead="Tell us what you are trying to build or solve — a startup MVP, an enterprise platform, an AI initiative or a government tender. We will respond with practical next steps." />
       <section className="bg-white py-16 sm:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7"><ContactForm /></div>

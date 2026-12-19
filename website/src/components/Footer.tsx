@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone } from 'lucide-react'
 import { NAV, SITE } from '../config/site'
-import { SERVICES } from '../data/services'
 import { Logo } from './Logo'
 import { Button, Placeholder } from './ui'
 
@@ -9,26 +8,18 @@ export function Footer() {
   return (
     <footer className="noise relative overflow-hidden bg-midnight-950 text-white/65">
       <div className="absolute -bottom-48 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-volt-600/15 blur-[130px]" aria-hidden />
-      <div className="container-x relative py-16 sm:py-20">
+      <div className="container-x relative py-14 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo />
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed">
-              A technology and product engineering company. We take ideas, requirements and complex challenges and turn them into working digital solutions.
-            </p>
+            <p className="mt-5 max-w-xs text-[15px] leading-relaxed">Building intelligent digital solutions.</p>
             <div className="mt-7"><Button to="/contact" variant="primary">Discuss Your Project</Button></div>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-7">
             <div>
               <h3 className="eyebrow mb-4 !font-mono text-white/40">Explore</h3>
               <ul className="space-y-2.5 text-sm">
                 {NAV.map((n) => <li key={n.to}><Link className="transition-colors hover:text-white" to={n.to}>{n.label}</Link></li>)}
-              </ul>
-            </div>
-            <div>
-              <h3 className="eyebrow mb-4 !font-mono text-white/40">Capabilities</h3>
-              <ul className="space-y-2.5 text-sm">
-                {SERVICES.map((s) => <li key={s.id}><Link className="transition-colors hover:text-white" to={`/services#${s.id}`}>{s.title}</Link></li>)}
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">

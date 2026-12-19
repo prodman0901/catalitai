@@ -46,7 +46,7 @@ export function HeroVisual() {
                     <circle cx={s.x} cy={s.y} r="4" fill={p.accent} />
                     <g className="hidden sm:block" style={{ transform: 'translate(0,0)' }}>
                       <rect x={x} y={lab.y - 12.5} width={w} height="25" rx="12.5" fill="#0c1230" stroke={p.accent} strokeOpacity={on ? 0.8 : 0.3} />
-                      <text x={x + w / 2} y={lab.y + 4.5} textAnchor="middle" fontSize="12.5" fill="#fff" fillOpacity={on ? 1 : 0.75} fontFamily="Inter Variable, sans-serif">{cap}</text>
+                      <text x={x + w / 2} y={lab.y + 4.5} textAnchor="middle" fontSize="12.5" fill="#fff" fillOpacity={on ? 1 : 0.75} fontFamily="Geist Variable, sans-serif">{cap}</text>
                     </g>
                   </g>
                 )
@@ -60,7 +60,7 @@ export function HeroVisual() {
                 {!reduce && <circle cx={pos.x} cy={pos.y} r="34" fill="none" stroke={p.accent} strokeOpacity=".5" style={{ transformOrigin: `${pos.x}px ${pos.y}px`, animation: 'pulse-ring 3.2s ease-out infinite' }} />}
                 <circle cx={pos.x} cy={pos.y} r="42" fill="#0c1230" stroke={p.accent} strokeWidth={on ? 2 : 1.25} />
                 <circle cx={pos.x} cy={pos.y} r="42" fill={p.accent} fillOpacity={on ? 0.22 : 0.1} />
-                <text x={pos.x} y={pos.y + 4.5} textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#fff" fontFamily="Space Grotesk Variable, sans-serif">{p.label}</text>
+                <text x={pos.x} y={pos.y + 4.5} textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#fff" fontFamily="Geist Variable, sans-serif">{p.label}</text>
               </g>
             </g>
           )
@@ -69,8 +69,8 @@ export function HeroVisual() {
         <motion.g animate={reduce ? undefined : { scale: [1, 1.04, 1] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} style={{ transformOrigin: `${C.x}px ${C.y}px` }}>
           <circle cx={C.x} cy={C.y} r="46" fill="url(#coreFill)" />
           <circle cx={C.x} cy={C.y} r="56" fill="none" stroke="#fff" strokeOpacity=".25" />
-          <text x={C.x} y={C.y - 2} textAnchor="middle" fontSize="15" fontWeight="600" fill="#fff" fontFamily="Space Grotesk Variable, sans-serif">Catalit</text>
-          <text x={C.x} y={C.y + 15} textAnchor="middle" fontSize="9" fill="#fff" fillOpacity=".8" letterSpacing="2" fontFamily="JetBrains Mono Variable, monospace">ENGINEERING</text>
+          <text x={C.x} y={C.y - 2} textAnchor="middle" fontSize="15" fontWeight="600" fill="#fff" fontFamily="Geist Variable, sans-serif">Catalit</text>
+          <text x={C.x} y={C.y + 15} textAnchor="middle" fontSize="9" fill="#fff" fillOpacity=".8" letterSpacing="2" fontFamily="Geist Mono Variable, monospace">ENGINEERING</text>
         </motion.g>
       </svg>
       <p className="eyebrow mt-2 text-center text-white/40" aria-live="polite">
