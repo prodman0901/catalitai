@@ -122,6 +122,33 @@ export const SERVICES: ServiceCategory[] = [
     cta: { label: 'Build Your MVP', type: 'SaaS / Product development' },
   },
   {
+    id: 'strategy',
+    pillar: 'build',
+    icon: 'Compass',
+    title: 'Product Strategy & Go-to-Market',
+    summary:
+      'Clarity before code. Product management, business planning and go-to-market strategy that turn an idea into something customers will adopt.',
+    items: [
+      'Product management',
+      'Product strategy & roadmap',
+      'Business planning',
+      'Go-to-market strategy',
+      'Positioning & launch planning',
+    ],
+    problems: [
+      'An idea without a clear market, audience or business model',
+      'Features built without a roadmap or priorities',
+      'A finished product with no plan to reach customers',
+    ],
+    deliverables: [
+      'Product vision, roadmap and prioritized backlog',
+      'Business plan and go-to-market plan',
+      'Positioning and launch plan',
+      'Hands-on product management support',
+    ],
+    cta: { label: 'Plan Your Product', type: 'Product strategy & GTM' },
+  },
+  {
     id: 'transformation',
     pillar: 'transform',
     icon: 'Workflow',

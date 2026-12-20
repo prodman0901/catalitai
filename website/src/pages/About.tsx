@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { Button, PageHero, Placeholder, Reveal, contactLink } from '../components/ui'
+import { Button, PageHero, Reveal, contactLink } from '../components/ui'
 import { Spotlight } from '../components/Spotlight'
 
 const VALUES = [
@@ -39,10 +39,7 @@ export default function About() {
             </Reveal>
           ))}
         </div>
-        <div className="container-x mt-12 flex flex-wrap items-center gap-2.5">
-          {['Leadership & team', 'Founding information', 'Registration & location', 'Certifications & partnerships'].map((k) => <Placeholder key={k}>{k}</Placeholder>)}
-        </div>
-        <div className="container-x mt-10"><Button to={contactLink()}>Get in Touch</Button></div>
+        <div className="container-x mt-12"><Button to={contactLink()}>Get in Touch</Button></div>
       </section>
     </>
   )

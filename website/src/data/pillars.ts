@@ -16,9 +16,9 @@ export const PILLARS: Pillar[] = [
     label: 'Build',
     title: 'Digital Product & Software Engineering',
     blurb:
-      'Custom software, websites, mobile apps, SaaS products and MVPs — engineered from architecture to launch.',
+      'Product strategy, custom software, websites, mobile apps, SaaS products and MVPs, from plan to launch.',
     audience: 'Startups & growing businesses',
-    capabilities: ['Custom software', 'Web & mobile apps', 'SaaS & MVPs', 'APIs & integrations'],
+    capabilities: ['Custom software', 'Web & mobile apps', 'SaaS & MVPs', 'Product & GTM strategy'],
     accent: '#3d7bff',
   },
   {

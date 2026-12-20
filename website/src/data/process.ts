@@ -21,6 +21,7 @@ export const PROJECT_TYPES = [
   'Website development',
   'Mobile application',
   'SaaS / Product development',
+  'Product strategy & GTM',
   'Enterprise technology',
   'Government tender / RFP',
   'Technology consulting',

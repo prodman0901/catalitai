@@ -14,7 +14,7 @@ export const PAGES: PageMeta[] = [
     path: '/services',
     title: 'Services | AI Development, Custom Software & Digital Products | Catalit AI',
     description:
-      'AI and generative AI solutions, custom and enterprise software, web and mobile development, SaaS and MVP engineering, digital transformation and government IT delivery.',
+      'AI and generative AI solutions, custom and enterprise software, web and mobile development, SaaS and MVP engineering, product strategy and go-to-market, digital transformation and government IT delivery.',
   },
   {
     path: '/industries',

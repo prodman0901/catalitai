@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Mail, Phone } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { NAV, SITE } from '../config/site'
 import { Logo } from './Logo'
-import { Button, Placeholder } from './ui'
+import { Button } from './ui'
 
 export function Footer() {
   return (
@@ -26,10 +26,6 @@ export function Footer() {
               <h3 className="eyebrow mb-4 !font-mono text-white/40">Contact</h3>
               <ul className="space-y-3 text-sm">
                 <li className="flex items-center gap-2"><Mail className="size-4 text-volt-300" aria-hidden /><a className="hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-                <li className="flex items-center gap-2"><Phone className="size-4 text-volt-300" aria-hidden />
-                  {SITE.phone ? <a className="hover:text-white" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a> : <Placeholder tone="dark">phone number</Placeholder>}
-                </li>
-                <li><Placeholder tone="dark">registered office address</Placeholder></li>
               </ul>
             </div>
           </nav>

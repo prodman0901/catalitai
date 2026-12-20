@@ -68,20 +68,6 @@ export function SectionHeading({
   )
 }
 
-/** Marks content the company must supply before launch. Never invent facts in its place. */
-export function Placeholder({ children, tone = 'light' }: { children: ReactNode; tone?: 'light' | 'dark' }) {
-  return (
-    <span
-      title="Editable placeholder – replace with verified company information"
-      className={`inline rounded-md border border-dashed px-2 py-0.5 font-mono text-[12px] ${
-        tone === 'dark' ? 'border-ultra-400/50 bg-ultra-500/10 text-ultra-300' : 'border-ultra-500/50 bg-ultra-500/10 text-ultra-600'
-      }`}
-    >
-      [{children}]
-    </span>
-  )
-}
-
 export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead: ReactNode; children?: ReactNode }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()

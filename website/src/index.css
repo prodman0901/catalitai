@@ -73,3 +73,4 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; fon
 @keyframes spin-slow { to { transform: rotate(360deg) } }
 @keyframes nudge { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
 @keyframes spark { 0% { transform: scale(1) } 40% { transform: scale(1.9); filter: drop-shadow(0 0 6px #a093ff) } 100% { transform: scale(1) } }
+.group\/row:hover > span:first-child { background: var(--c); }

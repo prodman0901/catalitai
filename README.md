@@ -30,7 +30,7 @@ npm run preview
 `404.html` (SPA fallback, noindex) and `sitemap.xml`. Page metadata lives in `src/config/seo.ts`.
 
 ### Editing content
-- Company details/contacts: `src/config/site.ts` and env vars. Anything shown as a dashed `[placeholder]` must be replaced with **verified** information.
+- Company details/contacts: `src/config/site.ts` and env vars. The site shows only facts we actually have (name, email, capabilities). Do not add phone, address, registrations or credentials until they are real and verified.
 - Services / industries / process: `src/data/*.ts`.
 - Logo: `src/components/Logo.tsx` (text-based; swap for an official asset later).
 - Organization JSON-LD in `index.html` contains only name/URL/description. Add address, `sameAs`, etc. once verified.
@@ -50,7 +50,7 @@ npm run preview
    - Apex `catalitai.com`: `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and optional `AAAA` per GitHub docs).
    - `www`: `CNAME` → `<github-user>.github.io`.
    - Verify current values in the [GitHub Pages docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). HTTPS certificates are issued after DNS propagates.
-5. Optionally add public config as **Repository variables** (not secrets): `VITE_CONTACT_EMAIL`, `VITE_CONTACT_PHONE`, `VITE_FORM_ENDPOINT`, `VITE_FORM_ALLOW_ATTACHMENTS`, `VITE_ANALYTICS_*` (see `website/.env.example`).
+5. Optionally add public config as **Repository variables** (not secrets): `VITE_CONTACT_EMAIL`, `VITE_FORM_ENDPOINT`, `VITE_FORM_ALLOW_ATTACHMENTS`, `VITE_ANALYTICS_*` (see `website/.env.example`).
 
 > `VITE_*` values are bundled into the public site. Never put private keys there.
 
@@ -72,8 +72,6 @@ The brand email is `VITE_CONTACT_EMAIL` (defaults to `catalit.global@gmail.com`)
 Optional, cookieless (Plausible or Umami). Set `VITE_ANALYTICS_*`. Events: `cta_click` (every CTA button, with label/page), `chat_start`, `chat_submit`, `chat_error`. Nothing loads when unconfigured.
 
 ## Remaining configuration checklist
-- [ ] Add phone, address and business hours (email is set).
-- [ ] Provide verified company/registration details (About, Government pages) — or leave the placeholders.
 - [ ] Set up the form endpoint so chats are delivered without the visitor's email app.
 - [ ] Configure DNS and enable HTTPS.
 - [ ] Add analytics provider; submit `sitemap.xml` to Google Search Console.

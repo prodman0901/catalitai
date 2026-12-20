@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import { Landmark, Code2, Globe, Smartphone, Workflow, Server, FileText, Handshake } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { Button, PageHero, Placeholder, Reveal, SectionHeading, contactLink } from '../components/ui'
+import { Button, PageHero, Reveal, SectionHeading, contactLink } from '../components/ui'
 import { Spotlight } from '../components/Spotlight'
 
 const AREAS = [
@@ -59,15 +59,6 @@ export default function Government() {
         </div>
       </section>
 
-      <section className="bg-mist-50 py-14 sm:py-20">
-        <div className="container-x max-w-4xl">
-          <h2 className="text-2xl sm:text-3xl">Company credentials</h2>
-          <p className="mt-3 max-w-lg text-sm text-mist-600">Published only once supplied and verified. Tender eligibility is always confirmed against the official documents.</p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            {['Legal entity & registration', 'Tax registration', 'Eligibility status', 'Certifications', 'Past performance'].map((k) => <Placeholder key={k}>{k}</Placeholder>)}
-          </div>
-        </div>
-      </section>
     </>
   )
 }

@@ -12,8 +12,10 @@ import { CycleWord } from '../components/CycleWord'
 import { Magnetic } from '../components/Magnetic'
 import { PillarArt } from '../components/PillarArt'
 import { IdeaLab } from '../components/IdeaLab'
+import { StepScene } from '../components/ProcessScenes'
 import { HeroVisual } from '../components/HeroVisual'
 import { PILLARS } from '../data/pillars'
+import { SERVICES } from '../data/services'
 import { PROCESS, PROJECT_TYPES } from '../data/process'
 import { INDUSTRIES } from '../data/industries'
 import { icon } from '../components/icons'
@@ -37,7 +39,6 @@ function Process() {
 
   const s = PROCESS[i]
   const color = STEP_COLORS[i]
-  const Icon = icon(s.icon)
   const choose = (n: number) => { setI(n); setStopped(true) }
 
   return (
@@ -72,7 +73,7 @@ function Process() {
         })}
       </div>
 
-      <div id="step-panel" role="tabpanel" aria-labelledby={`step-${i}`} className="relative min-h-[22rem] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-10 lg:col-span-7">
+      <div id="step-panel" role="tabpanel" aria-labelledby={`step-${i}`} className="relative min-h-[26rem] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-9 lg:col-span-7">
         <motion.div key={`glow-${i}`} className="absolute -right-20 -top-20 size-80 rounded-full blur-[100px]" style={{ background: color }} initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ duration: 0.6 }} aria-hidden />
         <AnimatePresence mode="wait">
           <motion.span key={`num-${i}`} aria-hidden initial={{ opacity: 0, x: 30 }} animate={{ opacity: 0.16, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4 }}
@@ -80,20 +81,19 @@ function Process() {
         </AnimatePresence>
 
         <div className="relative flex h-full min-h-[18rem] flex-col justify-between">
-          <div className="relative mx-auto mt-2 grid size-40 place-items-center sm:size-48" aria-hidden>
-            <span className="absolute inset-0 rounded-full border border-dashed motion-safe:[animation:spin-slow_20s_linear_infinite]" style={{ borderColor: `${color}66` }} />
-            <span className="absolute inset-4 rounded-full border motion-safe:[animation:spin-slow_12s_linear_infinite_reverse]" style={{ borderColor: `${color}33` }}>
-              <span className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
-            </span>
-            <AnimatePresence mode="wait">
-              <motion.span key={`icon-${i}`} initial={{ scale: 0.4, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ type: 'spring', stiffness: 280, damping: 16 }}
-                className="grid size-20 place-items-center rounded-full ring-1 ring-white/15 sm:size-24" style={{ background: `${color}22`, color }}>
-                <Icon className="size-9 sm:size-10" />
-              </motion.span>
-            </AnimatePresence>
+          <div className="relative mx-auto mt-1 w-full max-w-md" aria-hidden>
+            <div className="absolute -inset-3 rounded-[1.75rem] opacity-60 blur-2xl" style={{ background: `radial-gradient(60% 60% at 50% 50%, ${color}33, transparent)` }} />
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-midnight-950/70 p-4 backdrop-blur">
+              <AnimatePresence mode="wait">
+                <motion.div key={`scene-${i}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
+                  <StepScene index={i} color={color} />
+                </motion.div>
+              </AnimatePresence>
+              <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/70"><span className="size-1.5 rounded-full" style={{ background: color }} />{s.title}</div>
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <div aria-live="polite">
               <p className="eyebrow text-white/40">You get</p>
               <AnimatePresence mode="wait">
@@ -147,25 +147,40 @@ export default function Home() {
         <div className="container-x">
           <Reveal><SectionHeading eyebrow="What we do" title={<>Three disciplines, <span className="accent-dark">one team.</span></>} /></Reveal>
           <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {PILLARS.map((p, i) => (
-              <Reveal key={p.id} delay={i * 0.07}>
-                <Spotlight tilt as={Link} to={`/services#${p.id === 'build' ? 'software' : p.id === 'intelligence' ? 'ai' : 'transformation'}`} glow={`${p.accent}26`}
-                  className="group flex h-full min-h-[22rem] flex-col justify-between overflow-hidden rounded-3xl border border-mist-200 bg-mist-50 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-midnight-900 hover:text-white hover:shadow-2xl">
-                  <div className="relative">
-                    <div className="absolute right-0 top-0 transition-transform duration-500 group-hover:scale-110"><PillarArt id={p.id} color={p.accent} /></div>
-                    <span className="eyebrow" style={{ color: p.accent }}>0{i + 1}</span>
-                    <h3 className="mt-3 text-4xl">{p.label}</h3>
-                    <p className="mt-3 text-sm text-mist-600 transition-colors group-hover:text-white/60">{p.title}</p>
-                  </div>
-                  <div>
-                    <ul className="flex flex-wrap gap-2">
-                      {p.capabilities.map((c) => <li key={c} className="rounded-full bg-white px-3 py-1 text-xs text-mist-600 ring-1 ring-mist-200 transition-colors group-hover:bg-white/10 group-hover:text-white/80 group-hover:ring-white/10">{c}</li>)}
+            {PILLARS.map((p, i) => {
+              const list = SERVICES.filter((x) => x.pillar === p.id)
+              return (
+                <Reveal key={p.id} delay={i * 0.07} className="min-w-0">
+                  <Spotlight tilt glow={`${p.accent}26`} className="flex h-full flex-col overflow-hidden rounded-3xl border border-mist-200 bg-mist-50 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-mist-300 hover:shadow-xl sm:p-8">
+                    <div className="relative">
+                      <div className="absolute right-0 top-0"><PillarArt id={p.id} color={p.accent} /></div>
+                      <span className="eyebrow" style={{ color: p.accent }}>0{i + 1}</span>
+                      <h3 className="mt-3 text-4xl">{p.label}</h3>
+                      <p className="mt-3 max-w-[14rem] text-sm text-mist-600">{p.title}</p>
+                    </div>
+                    <ul className="mt-8 flex-1 divide-y divide-mist-200 border-t border-mist-200">
+                      {list.map((x) => {
+                        const Icon = icon(x.icon)
+                        return (
+                          <li key={x.id}>
+                            <Link to={`/services#${x.id}`} className="group/row flex items-center gap-3 py-3.5">
+                              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-mist-500 ring-1 ring-mist-200 transition-all group-hover/row:text-white group-hover/row:ring-0" style={{ ['--c' as string]: p.accent }}>
+                                <Icon className="size-4" aria-hidden />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[15px] leading-tight">{x.title}</span>
+                                <span className="mt-0.5 block truncate text-xs text-mist-500">{x.items.slice(0, 3).join(' · ')}</span>
+                              </span>
+                              <ArrowUpRight className="size-4 shrink-0 text-mist-300 transition-all group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-hover/row:text-ink" aria-hidden />
+                            </Link>
+                          </li>
+                        )
+                      })}
                     </ul>
-                    <ArrowUpRight className="mt-6 size-5 text-mist-500 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-white" aria-hidden />
-                  </div>
-                </Spotlight>
-              </Reveal>
-            ))}
+                  </Spotlight>
+                </Reveal>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -218,7 +233,7 @@ export default function Home() {
           <div className="relative mx-auto max-w-3xl">
             <h2 className="text-4xl text-white sm:text-6xl">Have a project <span className="accent">in mind?</span></h2>
             <div className="mt-8 flex flex-wrap justify-center gap-2">
-              {PROJECT_TYPES.slice(0, 8).map((t) => (
+              {PROJECT_TYPES.slice(0, -1).map((t) => (
                 <button key={t} onClick={() => chat.open(t)} className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/70 transition-all hover:border-volt-300 hover:bg-white/5 hover:text-white">{t}</button>
               ))}
             </div>

@@ -1,60 +1,96 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Plus, Check } from 'lucide-react'
+import { ArrowUpRight, Check, Plus } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
 import { Button, PageHero, contactLink } from '../components/ui'
-import { SERVICES } from '../data/services'
+import { SERVICES, type ServiceCategory } from '../data/services'
 import { PILLARS } from '../data/pillars'
+import { icon } from '../components/icons'
+
+type Tone = 'dark' | 'light'
+
+function Detail({ s, tone }: { s: ServiceCategory; tone: Tone }) {
+  const dark = tone === 'dark'
+  const muted = dark ? 'text-white/60' : 'text-mist-600'
+  const strong = dark ? 'text-white' : 'text-ink'
+  const pillar = PILLARS.find((p) => p.id === s.pillar)!
+  return (
+    <div>
+      <p className={`max-w-xl leading-relaxed ${muted}`}>{s.summary}</p>
+      <p className={`eyebrow mt-6 ${dark ? 'text-white/40' : 'text-mist-500'}`}>Includes</p>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {s.items.map((i, k) => (
+          <motion.li key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + k * 0.05 }}
+            className={`rounded-full px-3 py-1 text-xs ${dark ? 'bg-white/10 text-white/85 ring-1 ring-white/10' : 'bg-mist-100 text-ink'}`}>{i}</motion.li>
+        ))}
+      </ul>
+      <div className="mt-7 grid gap-6 sm:grid-cols-2">
+        <div>
+          <p className={`eyebrow ${dark ? 'text-white/40' : 'text-mist-500'}`}>Problems we solve</p>
+          <ul className={`mt-3 space-y-2.5 text-sm leading-relaxed ${muted}`}>
+            {s.problems.map((p) => <li key={p} className="flex gap-2.5"><span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: pillar.accent }} />{p}</li>)}
+          </ul>
+        </div>
+        <div>
+          <p className={`eyebrow ${dark ? 'text-white/40' : 'text-mist-500'}`}>You get</p>
+          <ul className={`mt-3 space-y-2.5 text-sm leading-relaxed ${strong}`}>
+            {s.deliverables.map((d, k) => (
+              <motion.li key={d} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + k * 0.08 }} className="flex gap-2.5">
+                <Check className="mt-0.5 size-4 shrink-0" style={{ color: pillar.accent }} aria-hidden />{d}
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="mt-8"><Button to={contactLink(s.cta.type)} variant={dark ? 'primary' : 'secondary'}>{s.cta.label}</Button></div>
+    </div>
+  )
+}
 
 export default function Services() {
   const { hash } = useLocation()
   const [open, setOpen] = useState<string>(SERVICES[0].id)
   useEffect(() => { const id = hash.slice(1); if (SERVICES.some((s) => s.id === id)) setOpen(id) }, [hash])
+  const cur = SERVICES.find((s) => s.id === open) ?? SERVICES[0]
+  const curIdx = SERVICES.indexOf(cur)
+  const curPillar = PILLARS.find((p) => p.id === cur.pillar)!
+  const CurIcon = icon(cur.icon)
 
   return (
     <>
       <Seo meta={PAGES[1]} />
-      <PageHero eyebrow="Services" title={<>From idea <span className="accent">to production.</span></>} lead="Six areas across Build, Intelligence and Transform.">
+      <PageHero eyebrow="Services" title={<>From idea <span className="accent">to production.</span></>} lead="Seven areas across Build, Intelligence and Transform.">
         <Button to="/contact" variant="primary">Discuss Your Project</Button>
       </PageHero>
 
       <section className="bg-white py-12 sm:py-20">
-        <div className="container-x max-w-5xl">
-          <ul className="divide-y divide-mist-200 border-y border-mist-200">
+        <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <ul role="tablist" aria-orientation="vertical" aria-label="Services" className="lg:col-span-5">
             {SERVICES.map((s, idx) => {
               const on = open === s.id
               const pillar = PILLARS.find((p) => p.id === s.pillar)!
+              const Icon = icon(s.icon)
               return (
-                <li key={s.id} id={s.id} className="scroll-mt-28">
-                  <h2>
-                    <button aria-expanded={on} aria-controls={`panel-${s.id}`} onClick={() => setOpen(on ? '' : s.id)}
-                      className="group flex w-full items-center gap-5 py-6 text-left sm:gap-8 sm:py-8">
-                      <span className="font-mono text-xs text-mist-500">0{idx + 1}</span>
-                      <span className={`flex-1 text-2xl transition-colors sm:text-4xl ${on ? 'text-ink' : 'text-mist-600 group-hover:text-ink'}`}>{s.title}</span>
-                      <span className="eyebrow hidden sm:block" style={{ color: pillar.accent }}>{pillar.label}</span>
-                      <span className={`grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-mist-200 transition-all ${on ? 'rotate-45 bg-midnight-900 text-white' : 'group-hover:bg-mist-100'}`}><Plus className="size-4" aria-hidden /></span>
-                    </button>
-                  </h2>
+                <li key={s.id} id={s.id} className="scroll-mt-28 border-b border-mist-200 first:border-t">
+                  <button role="tab" aria-selected={on} aria-expanded={on} aria-controls={`panel-${s.id}`} onClick={() => setOpen(s.id)}
+                    onKeyDown={(e) => { if (e.key === 'ArrowDown') setOpen(SERVICES[(idx + 1) % SERVICES.length].id); if (e.key === 'ArrowUp') setOpen(SERVICES[(idx + SERVICES.length - 1) % SERVICES.length].id) }}
+                    className="group relative flex w-full items-center gap-4 py-5 text-left">
+                    {on && <motion.span layoutId="svc-bar" className="absolute inset-y-2 -left-4 hidden w-1 rounded-full lg:block" style={{ background: pillar.accent }} />}
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl transition-colors" style={{ background: on ? `${pillar.accent}22` : '#eceef6', color: on ? pillar.accent : '#6b7390' }}><Icon className="size-5" aria-hidden /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="eyebrow block" style={{ color: pillar.accent }}>0{idx + 1} · {pillar.label}</span>
+                      <span className={`mt-0.5 block text-xl transition-colors sm:text-2xl ${on ? 'text-ink' : 'text-mist-600 group-hover:text-ink'}`}>{s.title}</span>
+                    </span>
+                    <Plus className={`size-5 shrink-0 text-mist-500 transition-transform lg:hidden ${on ? 'rotate-45' : ''}`} aria-hidden />
+                    <ArrowUpRight className={`hidden size-5 shrink-0 transition-all lg:block ${on ? 'text-ink' : 'text-mist-300 opacity-0 group-hover:opacity-100'}`} aria-hidden />
+                  </button>
+                  {/* Mobile: detail expands inline */}
                   <AnimatePresence initial={false}>
                     {on && (
-                      <motion.div id={`panel-${s.id}`} role="region" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-                        <div className="grid gap-8 pb-10 sm:pl-14 lg:grid-cols-2">
-                          <div>
-                            <p className="max-w-md leading-relaxed text-mist-600">{s.summary}</p>
-                            <ul className="mt-5 flex flex-wrap gap-2">
-                              {s.items.map((i, k) => <motion.li key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + k * 0.05 }} className="rounded-full bg-mist-100 px-3 py-1 text-xs text-ink">{i}</motion.li>)}
-                            </ul>
-                            <div className="mt-7"><Button to={contactLink(s.cta.type)}>{s.cta.label}</Button></div>
-                          </div>
-                          <div className="rounded-2xl bg-midnight-900 p-6 text-white">
-                            <p className="eyebrow text-volt-300">Typical deliverables</p>
-                            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-                              {s.deliverables.slice(0, 3).map((d, k) => <motion.li key={d} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + k * 0.1 }} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-volt-300" aria-hidden />{d}</motion.li>)}
-                            </ul>
-                          </div>
-                        </div>
+                      <motion.div role="tabpanel" id={`panel-${s.id}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden lg:hidden">
+                        <div className="pb-8"><Detail s={s} tone="light" /></div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -62,6 +98,25 @@ export default function Services() {
               )
             })}
           </ul>
+
+          {/* Desktop: sticky detail panel */}
+          <div className="hidden lg:col-span-7 lg:block">
+            <div className="noise sticky top-28 overflow-hidden rounded-3xl bg-midnight-900 p-10 text-white">
+              <motion.div key={`glow-${cur.id}`} className="absolute -right-16 -top-16 size-72 rounded-full blur-[90px]" style={{ background: curPillar.accent }} initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ duration: 0.6 }} aria-hidden />
+              <AnimatePresence mode="wait">
+                <motion.span key={`n-${cur.id}`} aria-hidden initial={{ opacity: 0, x: 24 }} animate={{ opacity: 0.14, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.35 }}
+                  className="accent pointer-events-none absolute -right-3 -top-8 select-none text-[11rem] leading-none" style={{ color: curPillar.accent }}>0{curIdx + 1}</motion.span>
+              </AnimatePresence>
+              <AnimatePresence mode="wait">
+                <motion.div key={cur.id} role="tabpanel" aria-label={cur.title} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className="relative">
+                  <span className="grid size-14 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: `${curPillar.accent}26`, color: curPillar.accent }}><CurIcon className="size-7" aria-hidden /></span>
+                  <p className="eyebrow mt-6" style={{ color: curPillar.accent }}>{curPillar.label}</p>
+                  <h2 className="mt-2 text-3xl sm:text-4xl">{cur.title}</h2>
+                  <div className="mt-5"><Detail s={cur} tone="dark" /></div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </section>
     </>
