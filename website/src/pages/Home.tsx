@@ -19,6 +19,7 @@ import { SERVICES } from '../data/services'
 import { PROCESS, PROJECT_TYPES } from '../data/process'
 import { INDUSTRIES } from '../data/industries'
 import { icon } from '../components/icons'
+import { WorkGrid, Testimonials, StackMarquee } from '../components/Proof'
 
 const STEP_COLORS = ['#5f93ff', '#a093ff', '#5fd1ff', '#5f93ff', '#a093ff', '#5fd1ff']
 const AUTOPLAY_MS = 4500
@@ -198,6 +199,27 @@ export default function Home() {
           <Reveal><SectionHeading tone="dark" eyebrow="How we work" title={<>Six steps, <span className="accent">no surprises.</span></>} lead="From the first conversation to long-term support." /></Reveal>
           <Reveal className="mt-12"><Process /></Reveal>
         </div>
+      </section>
+
+      <section className="bg-white py-20 sm:py-28">
+        <div className="container-x">
+          <Reveal><SectionHeading eyebrow="Selected work" title={<>Things we have <span className="accent-dark">built.</span></>} /></Reveal>
+          <Reveal className="mt-10"><WorkGrid /></Reveal>
+        </div>
+      </section>
+
+      <section className="noise relative overflow-hidden bg-midnight-900 py-20 sm:py-28">
+        <div className="container-x relative">
+          <Reveal><SectionHeading tone="dark" eyebrow="Testimonials" title={<>What clients <span className="accent">say.</span></>} /></Reveal>
+          <Reveal className="mt-10"><Testimonials /></Reveal>
+        </div>
+      </section>
+
+      <section className="bg-mist-50 py-16 sm:py-20">
+        <div className="container-x">
+          <Reveal><SectionHeading eyebrow="Stack" title={<>Tools &amp; platforms <span className="accent-dark">we build with.</span></>} lead="Not official partnerships, just the technology we use." /></Reveal>
+        </div>
+        <Reveal className="mt-10"><StackMarquee /></Reveal>
       </section>
 
       <section className="bg-mist-50 py-20 sm:py-28">

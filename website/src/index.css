@@ -74,3 +74,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; fon
 @keyframes nudge { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
 @keyframes spark { 0% { transform: scale(1) } 40% { transform: scale(1.9); filter: drop-shadow(0 0 6px #a093ff) } 100% { transform: scale(1) } }
 .group\/row:hover > span:first-child { background: var(--c); }
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee-track { animation: marquee 40s linear infinite; width: max-content }
+.marquee:hover .marquee-track { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none } }
