@@ -8,6 +8,8 @@ import { Button, PageHero, contactLink } from '../components/ui'
 import { SERVICES, type ServiceCategory } from '../data/services'
 import { PILLARS } from '../data/pillars'
 import { icon } from '../components/icons'
+import { PartnerWall } from '../components/Partners'
+import { Reveal, SectionHeading } from '../components/ui'
 import { ServiceScene } from '../components/ServiceScenes'
 
 type Tone = 'dark' | 'light'
@@ -123,6 +125,14 @@ export default function Services() {
               </AnimatePresence>
             </div>
           </div>
+        </div>
+      </section>
+    
+      <section className="noise relative overflow-hidden bg-midnight-900 py-20 sm:py-28">
+        <div className="absolute -left-32 top-0 size-96 rounded-full bg-volt-600/20 blur-[120px]" aria-hidden />
+        <div className="container-x relative">
+          <Reveal><SectionHeading tone="dark" eyebrow="Partners" title={<>Built with the <span className="accent">best platforms.</span></>} lead="The technology partners behind the products we build." /></Reveal>
+          <div className="mt-12"><PartnerWall /></div>
         </div>
       </section>
     </>

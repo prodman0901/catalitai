@@ -21,7 +21,7 @@ export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
   { to: '/industries', label: 'Industries' },
-  { to: '/government-tenders', label: 'Government & Tenders' },
+  { to: '/government-tenders', label: 'Government & Enterprises' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ] as const

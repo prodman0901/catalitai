@@ -21,7 +21,7 @@ export default function Government() {
   return (
     <>
       <Seo meta={PAGES[3]} />
-      <PageHero eyebrow="Government & Tenders" title={<>Technology delivery for <span className="accent">institutions.</span></>} lead="We welcome government and institutional IT projects, including RFPs, RFQs and tenders, and partnerships with prime contractors.">
+      <PageHero eyebrow="Government & Enterprises" title={<>Technology delivery for <span className="accent">institutions.</span></>} lead="We welcome government and institutional IT projects, including RFPs, RFQs and tenders, and partnerships with prime contractors.">
         <Button to={contactLink('Government tender / RFP')} variant="primary">Discuss a Government Project</Button>
       </PageHero>
 

@@ -14,7 +14,7 @@ docs/GROWTH_OS.md  Growth system plan, phasing and guardrails
 
 Stack: React 19, Vite, TypeScript, Tailwind CSS v4, React Router, Framer Motion, Lucide. Fonts are self-hosted (no third-party requests).
 
-Pages: Home · Services · Industries · Government & Tenders · About · Contact · 404.
+Pages: Home · Services · Industries · Government & Enterprises · About · Contact · 404.
 
 ```bash
 cd website

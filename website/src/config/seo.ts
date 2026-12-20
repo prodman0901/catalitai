@@ -24,7 +24,7 @@ export const PAGES: PageMeta[] = [
   },
   {
     path: '/government-tenders',
-    title: 'Government IT Solutions & Tender Partnerships | Catalit AI',
+    title: 'Government & Enterprise IT Solutions | Catalit AI',
     description:
       'Catalit AI collaborates with government departments, institutions and prime contractors on software, portals, mobile apps and digital transformation, including RFP and tender opportunities.',
   },

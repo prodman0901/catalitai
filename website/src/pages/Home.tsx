@@ -19,7 +19,7 @@ import { SERVICES } from '../data/services'
 import { PROCESS, PROJECT_TYPES } from '../data/process'
 import { INDUSTRIES } from '../data/industries'
 import { icon } from '../components/icons'
-import { WorkGrid, Testimonials, StackMarquee } from '../components/Proof'
+import { WorkGrid, Testimonials } from '../components/Proof'
 
 const STEP_COLORS = ['#5f93ff', '#a093ff', '#5fd1ff', '#5f93ff', '#a093ff', '#5fd1ff']
 const AUTOPLAY_MS = 4500
@@ -201,8 +201,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-28">
-        <div className="container-x">
+      <section className="relative overflow-hidden bg-mist-50 py-20 sm:py-28">
+        <div className="absolute -right-32 top-10 size-96 rounded-full bg-volt-500/10 blur-[110px]" aria-hidden />
+        <div className="container-x relative">
           <Reveal><SectionHeading eyebrow="Selected work" title={<>Things we have <span className="accent-dark">built.</span></>} /></Reveal>
           <Reveal className="mt-10"><WorkGrid /></Reveal>
         </div>
@@ -215,19 +216,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-mist-50 py-16 sm:py-20">
-        <div className="container-x">
-          <Reveal><SectionHeading eyebrow="Stack" title={<>Tools &amp; platforms <span className="accent-dark">we build with.</span></>} lead="Not official partnerships, just the technology we use." /></Reveal>
-        </div>
-        <Reveal className="mt-10"><StackMarquee /></Reveal>
-      </section>
-
       <section className="bg-mist-50 py-20 sm:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <SectionHeading eyebrow="Enterprise & government" title={<>Built for organizations that <span className="accent-dark">run at scale.</span></>} lead="Portals, platforms and IT implementation, including RFP and tender-based projects." />
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button to="/government-tenders">Government &amp; Tenders</Button>
+              <Button to="/government-tenders">Government &amp; Enterprises</Button>
               <Button to="/industries" variant="ghost-light">Industries</Button>
             </div>
           </Reveal>

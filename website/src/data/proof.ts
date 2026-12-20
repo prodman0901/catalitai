@@ -12,8 +12,3 @@ export const TESTIMONIALS = [
   { initials: 'O', name: 'Omar', role: 'Business Development Director · Middle East', topic: 'Custom Software', quote: 'What stood out about Catalit AI was their ability to understand business challenges and translate them into working technology solutions. From requirements to development and implementation, the team demonstrated professionalism, flexibility and a strong commitment to delivery.' },
 ] as const
 
-/** Tools and platforms we build with (not formal partnerships). */
-export const STACK = [
-  'OpenAI', 'Anthropic', 'Google', 'Microsoft', 'Figma', 'GitHub', 'AWS', 'Azure', 'Google Cloud', 'Vercel', 'Cloudflare',
-  'React', 'Node.js', 'Python', 'TypeScript', 'PostgreSQL', 'Docker', 'Supabase', 'Firebase', 'Stripe', 'Slack', 'Atlassian', 'Anaplan', 'Hugging Face',
-]
