@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
@@ -18,41 +18,94 @@ import { PROCESS, PROJECT_TYPES } from '../data/process'
 import { INDUSTRIES } from '../data/industries'
 import { icon } from '../components/icons'
 
-function StepIcon({ name }: { name: string }) { const I = icon(name); return <I className="size-9" /> }
+const STEP_COLORS = ['#5f93ff', '#a093ff', '#5fd1ff', '#5f93ff', '#a093ff', '#5fd1ff']
+const AUTOPLAY_MS = 4500
 
 function Process() {
   const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [stopped, setStopped] = useState(false) // user took control
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { margin: '-25% 0px -25% 0px' })
+  const reduce = useReducedMotion()
+  const play = inView && !paused && !stopped && !reduce
+  useEffect(() => {
+    if (!play) return
+    const t = setTimeout(() => setI((n) => (n + 1) % PROCESS.length), AUTOPLAY_MS)
+    return () => clearTimeout(t)
+  }, [play, i])
+
   const s = PROCESS[i]
+  const color = STEP_COLORS[i]
+  const Icon = icon(s.icon)
+  const choose = (n: number) => { setI(n); setStopped(true) }
+
   return (
-    <div>
-      <div role="tablist" aria-label="Delivery process" className="flex flex-wrap gap-2">
-        {PROCESS.map((p, idx) => (
-          <button key={p.n} role="tab" aria-selected={idx === i} onClick={() => setI(idx)} onMouseEnter={() => setI(idx)}
-            className={`relative rounded-full px-4 py-2 text-sm transition-colors ${idx === i ? 'text-midnight-900' : 'text-white/60 hover:text-white'}`}>
-            {idx === i && <motion.span layoutId="proc" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
-            <span className="relative"><span className="mr-1.5 font-mono text-[11px] opacity-60">{p.n}</span>{p.title}</span>
-          </button>
-        ))}
+    <div ref={ref} className="grid gap-6 lg:grid-cols-12" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <div role="tablist" aria-orientation="vertical" aria-label="Delivery process" className="lg:col-span-5">
+        {PROCESS.map((p, idx) => {
+          const on = idx === i
+          return (
+            <button key={p.n} role="tab" id={`step-${idx}`} aria-selected={on} aria-controls="step-panel" tabIndex={on ? 0 : -1}
+              onClick={() => choose(idx)}
+              onKeyDown={(e) => { if (e.key === 'ArrowDown') choose((idx + 1) % PROCESS.length); if (e.key === 'ArrowUp') choose((idx + PROCESS.length - 1) % PROCESS.length) }}
+              className="group relative block w-full border-b border-white/10 py-4 text-left first:border-t">
+              <span className="flex items-center gap-4">
+                <span className={`font-mono text-xs transition-colors ${on ? 'text-white' : 'text-white/35 group-hover:text-white/70'}`}>{p.n}</span>
+                <span className={`text-xl transition-all sm:text-2xl ${on ? 'translate-x-1 text-white' : 'text-white/45 group-hover:text-white/80'}`}>{p.title}</span>
+                {idx < i && <span className="ml-auto text-xs text-volt-300" aria-hidden>✓</span>}
+              </span>
+              <AnimatePresence initial={false}>
+                {on && (
+                  <motion.span initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="block overflow-hidden">
+                    <span className="mt-2 block pl-9 text-sm leading-relaxed text-white/60">{p.text}</span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              {on && (
+                <span className="absolute inset-x-0 bottom-[-1px] h-px bg-white/10">
+                  <motion.span key={`${i}-${play}`} className="block h-px origin-left" style={{ background: color }} initial={{ scaleX: play ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: play ? AUTOPLAY_MS / 1000 : 0.3, ease: 'linear' }} />
+                </span>
+              )}
+            </button>
+          )
+        })}
       </div>
-      <div className="mt-10 flex min-h-[9rem] items-center justify-between gap-8">
-        <div aria-live="polite" className="flex-1">
-          <AnimatePresence mode="wait">
-            <motion.p key={s.n} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
-              className="max-w-3xl text-3xl leading-[1.15] text-white sm:text-5xl">
-              {s.text.replace(/\.$/, '')}<span className="accent">.</span>
-            </motion.p>
-          </AnimatePresence>
-        </div>
-        <div className="relative hidden size-32 shrink-0 place-items-center sm:grid" aria-hidden>
-          <span className="absolute inset-0 rounded-full border border-dashed border-volt-300/40 motion-safe:[animation:spin-slow_18s_linear_infinite]" />
-          <AnimatePresence mode="wait">
-            <motion.span key={s.n} initial={{ scale: 0.5, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} exit={{ scale: 0.5, opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 18 }} className="grid size-20 place-items-center rounded-full bg-white/10 text-volt-300 ring-1 ring-white/15">
-              <StepIcon name={s.icon} />
-            </motion.span>
-          </AnimatePresence>
+
+      <div id="step-panel" role="tabpanel" aria-labelledby={`step-${i}`} className="relative min-h-[22rem] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-10 lg:col-span-7">
+        <motion.div key={`glow-${i}`} className="absolute -right-20 -top-20 size-80 rounded-full blur-[100px]" style={{ background: color }} initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ duration: 0.6 }} aria-hidden />
+        <AnimatePresence mode="wait">
+          <motion.span key={`num-${i}`} aria-hidden initial={{ opacity: 0, x: 30 }} animate={{ opacity: 0.16, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4 }}
+            className="accent pointer-events-none absolute -right-2 -top-6 select-none text-[11rem] leading-none sm:text-[15rem]" style={{ color }}>{s.n}</motion.span>
+        </AnimatePresence>
+
+        <div className="relative flex h-full min-h-[18rem] flex-col justify-between">
+          <div className="relative mx-auto mt-2 grid size-40 place-items-center sm:size-48" aria-hidden>
+            <span className="absolute inset-0 rounded-full border border-dashed motion-safe:[animation:spin-slow_20s_linear_infinite]" style={{ borderColor: `${color}66` }} />
+            <span className="absolute inset-4 rounded-full border motion-safe:[animation:spin-slow_12s_linear_infinite_reverse]" style={{ borderColor: `${color}33` }}>
+              <span className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
+            </span>
+            <AnimatePresence mode="wait">
+              <motion.span key={`icon-${i}`} initial={{ scale: 0.4, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ type: 'spring', stiffness: 280, damping: 16 }}
+                className="grid size-20 place-items-center rounded-full ring-1 ring-white/15 sm:size-24" style={{ background: `${color}22`, color }}>
+                <Icon className="size-9 sm:size-10" />
+              </motion.span>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+            <div aria-live="polite">
+              <p className="eyebrow text-white/40">You get</p>
+              <AnimatePresence mode="wait">
+                <motion.p key={`out-${i}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-1 text-2xl text-white sm:text-3xl">{s.output}</motion.p>
+              </AnimatePresence>
+            </div>
+            <div className="flex gap-1.5" aria-hidden>
+              {PROCESS.map((_, k) => <span key={k} className="h-1.5 rounded-full transition-all duration-300" style={{ width: k === i ? 28 : 8, background: k <= i ? color : 'rgba(255,255,255,.15)' }} />)}
+            </div>
+          </div>
         </div>
       </div>
-      <div className="mt-6 h-px w-full bg-white/10"><motion.div className="h-px bg-gradient-to-r from-volt-500 to-ultra-400" animate={{ width: `${((i + 1) / PROCESS.length) * 100}%` }} transition={{ duration: 0.5 }} /></div>
     </div>
   )
 }
@@ -127,7 +180,7 @@ export default function Home() {
       <section className="noise relative overflow-hidden bg-midnight-900 py-20 sm:py-28">
         <div className="absolute -left-40 top-0 size-96 rounded-full bg-ultra-600/20 blur-[120px]" aria-hidden />
         <div className="container-x relative">
-          <Reveal><SectionHeading tone="dark" eyebrow="How we work" title={<>Six steps, <span className="accent">no surprises.</span></>} /></Reveal>
+          <Reveal><SectionHeading tone="dark" eyebrow="How we work" title={<>Six steps, <span className="accent">no surprises.</span></>} lead="From the first conversation to long-term support." /></Reveal>
           <Reveal className="mt-12"><Process /></Reveal>
         </div>
       </section>

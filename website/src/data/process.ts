@@ -1,10 +1,10 @@
 export const PROCESS = [
-  { n: '01', title: 'Discover', icon: 'Search', text: 'Understand the business challenge, objectives and requirements.' },
-  { n: '02', title: 'Strategize', icon: 'Compass', text: 'Define the solution architecture, technology stack and implementation plan.' },
-  { n: '03', title: 'Design', icon: 'PenTool', text: 'Create user experiences, workflows and system designs.' },
-  { n: '04', title: 'Build', icon: 'Hammer', text: 'Develop, integrate and test the solution.' },
-  { n: '05', title: 'Deploy', icon: 'Rocket', text: 'Launch the product or platform.' },
-  { n: '06', title: 'Support & Scale', icon: 'TrendingUp', text: 'Maintain, optimize and expand the solution.' },
+  { n: '01', title: 'Discover', output: 'Requirements & goals brief', icon: 'Search', text: 'Understand the business challenge, objectives and requirements.' },
+  { n: '02', title: 'Strategize', output: 'Architecture & delivery plan', icon: 'Compass', text: 'Define the solution architecture, technology stack and implementation plan.' },
+  { n: '03', title: 'Design', output: 'User flows & system designs', icon: 'PenTool', text: 'Create user experiences, workflows and system designs.' },
+  { n: '04', title: 'Build', output: 'Tested, integrated software', icon: 'Hammer', text: 'Develop, integrate and test the solution.' },
+  { n: '05', title: 'Deploy', output: 'A live product or platform', icon: 'Rocket', text: 'Launch the product or platform.' },
+  { n: '06', title: 'Support & Scale', output: 'Ongoing care & new releases', icon: 'TrendingUp', text: 'Maintain, optimize and expand the solution.' },
 ] as const
 
 export const AUDIENCES = [
