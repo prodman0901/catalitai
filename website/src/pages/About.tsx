@@ -1,3 +1,4 @@
+import { Compass, Hammer, Lightbulb, Handshake } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
@@ -5,18 +6,18 @@ import { Button, PageHero, Reveal, contactLink } from '../components/ui'
 import { Spotlight } from '../components/Spotlight'
 
 const VALUES = [
-  ['Technology-first', 'Grounded in architecture, data and integration, so ideas work in production.'],
-  ['Practical', 'Focused scope and software people actually use.'],
-  ['Innovative, executed', 'New technology, including AI, where it earns its place.'],
-  ['Long-term', 'Launch is a milestone. We plan for support and growth.'],
-]
+  [Compass, 'Technology-first', 'Architecture before features.'],
+  [Hammer, 'Practical', 'Software people actually use.'],
+  [Lightbulb, 'Innovative', 'AI where it earns its place.'],
+  [Handshake, 'Long-term', 'Built to be supported.'],
+] as const
 
 export default function About() {
   const reduce = useReducedMotion()
   return (
     <>
       <Seo meta={PAGES[4]} />
-      <PageHero eyebrow="About" title={<>A partner that <span className="accent">builds what it promises.</span></>} lead="Catalit AI is a technology and product engineering company. We turn ideas and requirements into working digital products." />
+      <PageHero eyebrow="About" title={<>A partner that <span className="accent">builds what it promises.</span></>} lead="We turn ideas into working digital products." />
       <section className="bg-white pt-16 sm:pt-24">
         <div className="container-x">
           <Reveal>
@@ -24,17 +25,17 @@ export default function About() {
               <div className="absolute -right-20 -top-20 size-72 rounded-full bg-ultra-600/30 blur-[90px]" aria-hidden />
               <p className="eyebrow relative text-volt-300">The name</p>
               <p className="relative mt-4 text-4xl sm:text-6xl">Cata<span className="accent">lyst</span> + <motion.span className="accent inline-block" initial={reduce ? false : { opacity: 0.3, textShadow: '0 0 0px #a9bfff' }} whileInView={{ opacity: 1, textShadow: '0 0 32px #a9bfff, 0 0 8px #a9bfff88' }} viewport={{ once: true }} transition={{ duration: 1.3, delay: 0.5 }}>lit</motion.span></p>
-              <p className="relative mt-5 max-w-xl text-white/65">We act as the catalyst that sparks an idea, and we build the products that shine.</p>
+              <p className="relative mt-5 text-white/65">Spark the idea. Build the product.</p>
             </div>
           </Reveal>
         </div>
       </section>
       <section className="bg-white pb-16 pt-4 sm:pb-24">
         <div className="container-x mt-4 grid gap-4 sm:grid-cols-2">
-          {VALUES.map(([t, d], i) => (
+          {VALUES.map(([Ic, t, d], i) => (
             <Reveal key={t} delay={(i % 2) * 0.06}>
               <Spotlight className="h-full rounded-3xl border border-mist-200 p-8 transition-all hover:-translate-y-1 hover:shadow-lg">
-                <h2 className="text-2xl">{t}</h2><p className="mt-2 text-mist-600">{d}</p>
+                <motion.span whileHover={{ rotate: [0, -12, 12, 0], scale: 1.1 }} className="grid size-14 place-items-center rounded-2xl bg-volt-600/10 text-volt-600"><Ic className="size-7" aria-hidden /></motion.span><h2 className="mt-6 text-2xl">{t}</h2><p className="mt-1 text-mist-600">{d}</p>
               </Spotlight>
             </Reveal>
           ))}

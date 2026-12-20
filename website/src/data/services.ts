@@ -19,7 +19,7 @@ export const SERVICES: ServiceCategory[] = [
     icon: 'BrainCircuit',
     title: 'AI & Intelligent Solutions',
     summary:
-      'Practical AI built into the way your organization already works — from generative AI applications and agents to automation wired into your existing systems.',
+      'AI that works inside your existing systems.',
     items: [
       'Generative AI applications',
       'AI agents',
@@ -46,7 +46,7 @@ export const SERVICES: ServiceCategory[] = [
     icon: 'Code2',
     title: 'Custom Software Development',
     summary:
-      'Software designed around your processes, not the other way round — maintainable, secure and ready to grow with the organization.',
+      'Software built around your processes.',
     items: [
       'Business applications',
       'Enterprise software',
@@ -73,7 +73,7 @@ export const SERVICES: ServiceCategory[] = [
     icon: 'Smartphone',
     title: 'Web & Mobile Development',
     summary:
-      'Fast, accessible websites, web applications and mobile apps that give customers, partners and teams a better way to interact with you.',
+      'Websites and apps your users enjoy.',
     items: [
       'Corporate websites',
       'Web applications',
@@ -100,7 +100,7 @@ export const SERVICES: ServiceCategory[] = [
     icon: 'Rocket',
     title: 'Product Engineering',
     summary:
-      'From first idea to scalable platform. We help founders and product teams define, build and evolve software products.',
+      'From first idea to scalable product.',
     items: [
       'SaaS development',
       'MVP development',
@@ -127,7 +127,7 @@ export const SERVICES: ServiceCategory[] = [
     icon: 'Compass',
     title: 'Product Strategy & Go-to-Market',
     summary:
-      'Clarity before code. Product management, business planning and go-to-market strategy that turn an idea into something customers will adopt.',
+      'Clarity before code: plan, position, launch.',
     items: [
       'Product management',
       'Product strategy & roadmap',
@@ -154,7 +154,7 @@ export const SERVICES: ServiceCategory[] = [
     icon: 'Workflow',
     title: 'Digital Transformation',
     summary:
-      'Modernize systems and digitize processes in stages, with clear architecture and minimal disruption to day-to-day operations.',
+      'Modernize systems without disrupting operations.',
     items: [
       'Legacy modernization',
       'Business process digitization',
@@ -180,7 +180,7 @@ export const SERVICES: ServiceCategory[] = [
     icon: 'Landmark',
     title: 'Government & Institutional Technology',
     summary:
-      'Technology delivery for departments, institutions and prime contractors — structured, documented and aligned with formal procurement processes.',
+      'Delivery aligned to formal procurement.',
     items: [
       'Government software projects',
       'Digital platforms',

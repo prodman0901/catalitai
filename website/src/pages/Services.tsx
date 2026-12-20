@@ -8,43 +8,49 @@ import { Button, PageHero, contactLink } from '../components/ui'
 import { SERVICES, type ServiceCategory } from '../data/services'
 import { PILLARS } from '../data/pillars'
 import { icon } from '../components/icons'
+import { ServiceScene } from '../components/ServiceScenes'
 
 type Tone = 'dark' | 'light'
 
 function Detail({ s, tone }: { s: ServiceCategory; tone: Tone }) {
   const dark = tone === 'dark'
   const muted = dark ? 'text-white/60' : 'text-mist-600'
-  const strong = dark ? 'text-white' : 'text-ink'
   const pillar = PILLARS.find((p) => p.id === s.pillar)!
+  const [run, setRun] = useState(0)
+  const [more, setMore] = useState(false)
   return (
     <div>
-      <p className={`max-w-xl leading-relaxed ${muted}`}>{s.summary}</p>
-      <p className={`eyebrow mt-6 ${dark ? 'text-white/40' : 'text-mist-500'}`}>Includes</p>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {s.items.map((i, k) => (
-          <motion.li key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + k * 0.05 }}
-            className={`rounded-full px-3 py-1 text-xs ${dark ? 'bg-white/10 text-white/85 ring-1 ring-white/10' : 'bg-mist-100 text-ink'}`}>{i}</motion.li>
+      <button type="button" onClick={() => setRun((r) => r + 1)} aria-label="Replay animation"
+        className="group relative block w-full overflow-hidden rounded-2xl bg-midnight-900 p-3 ring-1 ring-white/10 transition hover:ring-white/30">
+        <div className="absolute inset-0 opacity-40" style={{ background: `radial-gradient(60% 70% at 50% 40%, ${pillar.accent}40, transparent)` }} aria-hidden />
+        <div className="relative" key={run}><ServiceScene id={s.id} color={pillar.accent} /></div>
+        <span className="eyebrow absolute bottom-2 right-3 text-white/35 opacity-0 transition group-hover:opacity-100">Tap to replay</span>
+      </button>
+      <p className={`mt-5 text-base ${muted}`}>{s.summary}</p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {s.items.map((i) => (
+          <li key={i} className={`rounded-full px-3 py-1 text-xs ${dark ? 'bg-white/10 text-white/85 ring-1 ring-white/10' : 'bg-mist-100 text-ink'}`}>{i}</li>
         ))}
       </ul>
-      <div className="mt-7 grid gap-6 sm:grid-cols-2">
-        <div>
-          <p className={`eyebrow ${dark ? 'text-white/40' : 'text-mist-500'}`}>Problems we solve</p>
-          <ul className={`mt-3 space-y-2.5 text-sm leading-relaxed ${muted}`}>
-            {s.problems.map((p) => <li key={p} className="flex gap-2.5"><span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: pillar.accent }} />{p}</li>)}
-          </ul>
-        </div>
-        <div>
-          <p className={`eyebrow ${dark ? 'text-white/40' : 'text-mist-500'}`}>You get</p>
-          <ul className={`mt-3 space-y-2.5 text-sm leading-relaxed ${strong}`}>
-            {s.deliverables.map((d, k) => (
-              <motion.li key={d} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + k * 0.08 }} className="flex gap-2.5">
-                <Check className="mt-0.5 size-4 shrink-0" style={{ color: pillar.accent }} aria-hidden />{d}
-              </motion.li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="mt-8"><Button to={contactLink(s.cta.type)} variant={dark ? 'primary' : 'secondary'}>{s.cta.label}</Button></div>
+      <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more}
+        className={`mt-5 inline-flex items-center gap-1.5 text-sm ${dark ? 'text-white/60 hover:text-white' : 'text-mist-600 hover:text-ink'}`}>
+        <Plus className={`size-4 transition-transform ${more ? 'rotate-45' : ''}`} aria-hidden />{more ? 'Less' : 'Problems & deliverables'}
+      </button>
+      <AnimatePresence initial={false}>
+        {more && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+            <div className="grid gap-5 pt-4 sm:grid-cols-2">
+              <ul className={`space-y-2 text-sm ${muted}`}>
+                {s.problems.map((p) => <li key={p} className="flex gap-2.5"><span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: pillar.accent }} />{p}</li>)}
+              </ul>
+              <ul className={`space-y-2 text-sm ${dark ? 'text-white' : 'text-ink'}`}>
+                {s.deliverables.map((d) => <li key={d} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0" style={{ color: pillar.accent }} aria-hidden />{d}</li>)}
+              </ul>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <div className="mt-6"><Button to={contactLink(s.cta.type)} variant={dark ? 'primary' : 'secondary'}>{s.cta.label}</Button></div>
     </div>
   )
 }
@@ -112,7 +118,7 @@ export default function Services() {
                   <span className="grid size-14 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: `${curPillar.accent}26`, color: curPillar.accent }}><CurIcon className="size-7" aria-hidden /></span>
                   <p className="eyebrow mt-6" style={{ color: curPillar.accent }}>{curPillar.label}</p>
                   <h2 className="mt-2 text-3xl sm:text-4xl">{cur.title}</h2>
-                  <div className="mt-5"><Detail s={cur} tone="dark" /></div>
+                  <div className="mt-6"><Detail s={cur} tone="dark" /></div>
                 </motion.div>
               </AnimatePresence>
             </div>
