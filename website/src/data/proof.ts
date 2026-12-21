@@ -2,6 +2,7 @@
 export const WORK = [
   { id: 'verte', name: 'Verte', host: 'verte.co.in', url: 'https://verte.co.in/', tag: 'Website', note: 'Watch website', color: '#3d7bff' },
   { id: 'scan2fit', name: 'Scan2Fit', host: 'scan2fit.com', url: 'https://scan2fit.com/', tag: 'Mobile app', note: 'Health mobile app', color: '#8b7cff' },
+  { id: 'diyler', name: 'Diyler', host: 'diyler.ai', url: 'https://diyler.ai/', tag: 'AI · Voice', note: 'AI voice calling platform', color: '#ff7ab6' },
   { id: 'anaflux', name: 'Anaflux', host: 'anaplan.com', url: 'https://www.anaplan.com', tag: 'ETL · Data engineering', color: '#5fd1ff', note: 'ETL tool to transfer data between Anaplan and Fluence' },
 ] as const
 

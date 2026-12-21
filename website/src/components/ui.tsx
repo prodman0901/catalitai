@@ -77,10 +77,10 @@ export function PageHero({ eyebrow, title, lead, children, image }: { eyebrow: s
   return (
     <section ref={ref} className="noise relative overflow-hidden bg-midnight-900 pb-16 pt-32 sm:pb-20 sm:pt-40">
       {image && (
-        <motion.div style={{ y }} className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-25 sm:w-3/5 sm:opacity-60 lg:w-1/2" aria-hidden>
-          <img src={img(image)} alt="" decoding="async" className="size-full object-cover [mask-image:linear-gradient(90deg,transparent,#000_55%)]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-midnight-900 via-transparent to-midnight-900/40" />
-          <div className="absolute inset-0 bg-volt-700/20 mix-blend-multiply" />
+        <motion.div style={{ y }} className="pointer-events-none absolute -inset-x-0 -inset-y-10" aria-hidden>
+          <img src={img(image)} alt="" decoding="async" className="size-full object-cover opacity-[.28]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-midnight-900 via-midnight-900/70 to-midnight-900/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-midnight-900 via-transparent to-midnight-900/60" />
         </motion.div>
       )}
       <div className="grid-bg absolute inset-0" aria-hidden />

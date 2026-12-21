@@ -27,6 +27,20 @@ function WorkArt({ id, color }: { id: string; color: string }) {
       </svg>
     )
   }
+  if (id === 'diyler') {
+    const bars = [14, 28, 44, 30, 56, 38, 22, 48, 32, 18, 40, 26, 12]
+    return (
+      <svg viewBox="0 0 320 120" className="h-full w-full" aria-hidden>
+        <circle cx="52" cy="60" r="26" fill={`${color}33`} stroke={color} strokeWidth="2" />
+        <path d="M43 50c0 14 9 23 23 23l4-6-8-4-3 3c-4-2-7-5-9-9l3-3-4-8z" fill="#fff" transform="translate(-1 -1)" />
+        {!reduce && <motion.circle cx="52" cy="60" r="26" fill="none" stroke={color} animate={{ scale: [1, 1.6], opacity: [0.7, 0] }} transition={{ duration: 1.8, repeat: Infinity }} style={{ transformOrigin: '52px 60px' }} />}
+        {bars.map((h, k) => (
+          <motion.rect key={k} x={100 + k * 16} width="7" rx="3.5" fill="#fff" fillOpacity=".85" initial={{ y: 60 - h / 2, height: h }}
+            animate={reduce ? undefined : { y: [60 - h / 2, 60 - h / 4, 60 - h / 2], height: [h, h / 2, h] }} transition={{ duration: 1.1 + (k % 4) * 0.2, repeat: Infinity, delay: k * 0.07 }} />
+        ))}
+      </svg>
+    )
+  }
   if (id === 'verte') {
     return (
       <svg viewBox="0 0 320 120" className="h-full w-full" aria-hidden>
@@ -68,7 +82,7 @@ function WorkArt({ id, color }: { id: string; color: string }) {
 
 export function WorkGrid() {
   return (
-    <ul className="grid gap-5 md:grid-cols-3">
+    <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {WORK.map((w) => (
         <li key={w.id}>
           <Spotlight as="a" tilt href={w.url} target="_blank" rel="noopener noreferrer" aria-label={`${w.name} (opens ${w.host})`}
