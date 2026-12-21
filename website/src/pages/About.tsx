@@ -2,7 +2,7 @@ import { Compass, Hammer, Lightbulb, Handshake } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { Button, PageHero, Reveal, contactLink } from '../components/ui'
+import { Button, Photo, PageHero, Reveal, contactLink } from '../components/ui'
 import { Spotlight } from '../components/Spotlight'
 
 const VALUES = [
@@ -17,7 +17,7 @@ export default function About() {
   return (
     <>
       <Seo meta={PAGES[4]} />
-      <PageHero eyebrow="About" title={<>A partner that <span className="accent">builds what it promises.</span></>} lead="We turn ideas into working digital products." />
+      <PageHero image="team-table" eyebrow="About" title={<>A partner that <span className="accent">builds what it promises.</span></>} lead="We turn ideas into working digital products." />
       <section className="bg-white pt-16 sm:pt-24">
         <div className="container-x">
           <Reveal>
@@ -28,6 +28,22 @@ export default function About() {
               <p className="relative mt-5 text-white/65">Spark the idea. Build the product.</p>
             </div>
           </Reveal>
+        </div>
+      </section>
+      <section className="bg-white pt-4">
+        <div className="container-x grid gap-4 sm:grid-cols-3">
+          <Reveal><Photo name="team-cafe" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Discover</p><p className="mt-1 text-xl">Collaborate</p></div>
+          </Photo></Reveal>
+          <Reveal><Photo name="workshop" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Define</p><p className="mt-1 text-xl">Plan together</p></div>
+          </Photo></Reveal>
+          <Reveal><Photo name="lab" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Deliver</p><p className="mt-1 text-xl">Build & test</p></div>
+          </Photo></Reveal>
         </div>
       </section>
       <section className="bg-white pb-16 pt-4 sm:pb-24">

@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import { Landmark, Code2, Globe, Smartphone, Workflow, Server, FileText, Handshake } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { Button, PageHero, Reveal, SectionHeading, contactLink } from '../components/ui'
+import { Button, Photo, PageHero, Reveal, SectionHeading, contactLink } from '../components/ui'
 import { Spotlight } from '../components/Spotlight'
 
 const AREAS = [
@@ -21,7 +21,7 @@ export default function Government() {
   return (
     <>
       <Seo meta={PAGES[3]} />
-      <PageHero eyebrow="Government & Enterprises" title={<>Technology delivery for <span className="accent">institutions.</span></>} lead="We welcome government and institutional IT projects, including RFPs, RFQs and tenders, and partnerships with prime contractors.">
+      <PageHero image="documents" eyebrow="Government & Enterprises" title={<>Technology delivery for <span className="accent">institutions.</span></>} lead="We welcome government and institutional IT projects, including RFPs, RFQs and tenders, and partnerships with prime contractors.">
         <Button to={contactLink('Government tender / RFP')} variant="primary">Discuss a Government Project</Button>
       </PageHero>
 
@@ -34,6 +34,23 @@ export default function Government() {
               </Spotlight>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-white pb-16 sm:pb-24">
+        <div className="container-x grid gap-4 sm:grid-cols-3">
+          <Reveal><Photo name="analytics" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Insight</p><p className="mt-1 text-xl">Dashboards</p></div>
+          </Photo></Reveal>
+          <Reveal><Photo name="code" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Engineering</p><p className="mt-1 text-xl">Platforms</p></div>
+          </Photo></Reveal>
+          <Reveal><Photo name="globe" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Reach</p><p className="mt-1 text-xl">Portals</p></div>
+          </Photo></Reveal>
         </div>
       </section>
 

@@ -68,7 +68,7 @@ export function SectionHeading({
   )
 }
 
-export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead: ReactNode; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, lead, children, image }: { eyebrow: string; title: ReactNode; lead: ReactNode; children?: ReactNode; image?: string }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -76,6 +76,13 @@ export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; 
   const opacity = useTransform(scrollYProgress, [0, 0.9], [1, reduce ? 1 : 0.15])
   return (
     <section ref={ref} className="noise relative overflow-hidden bg-midnight-900 pb-16 pt-32 sm:pb-20 sm:pt-40">
+      {image && (
+        <motion.div style={{ y }} className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-25 sm:w-3/5 sm:opacity-60 lg:w-1/2" aria-hidden>
+          <img src={img(image)} alt="" decoding="async" className="size-full object-cover [mask-image:linear-gradient(90deg,transparent,#000_55%)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-midnight-900 via-transparent to-midnight-900/40" />
+          <div className="absolute inset-0 bg-volt-700/20 mix-blend-multiply" />
+        </motion.div>
+      )}
       <div className="grid-bg absolute inset-0" aria-hidden />
       <NetworkCanvas />
       <div className="absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-volt-600/20 blur-[120px]" aria-hidden />
@@ -87,5 +94,17 @@ export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; 
         {children && <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.32 }} className="mt-9 flex flex-wrap gap-3">{children}</motion.div>}
       </motion.div>
     </section>
+  )
+}
+
+export const img = (n: string) => `${import.meta.env.BASE_URL}img/${n}.jpg`
+
+/** Decorative/atmospheric photo with a gentle zoom on hover. */
+export function Photo({ name, alt = '', className = '', children }: { name: string; alt?: string; className?: string; children?: ReactNode }) {
+  return (
+    <div className={`group relative overflow-hidden ${className}`}>
+      <img src={img(name)} alt={alt} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      {children}
+    </div>
   )
 }

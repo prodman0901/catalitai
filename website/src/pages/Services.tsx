@@ -69,7 +69,7 @@ export default function Services() {
   return (
     <>
       <Seo meta={PAGES[1]} />
-      <PageHero eyebrow="Services" title={<>From idea <span className="accent">to production.</span></>} lead="Seven areas across Build, Intelligence and Transform.">
+      <PageHero image="code-desk" eyebrow="Services" title={<>From idea <span className="accent">to production.</span></>} lead="Seven areas across Build, Intelligence and Transform.">
         <Button to="/contact" variant="primary">Discuss Your Project</Button>
       </PageHero>
 

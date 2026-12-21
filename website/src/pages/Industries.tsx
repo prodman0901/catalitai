@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { Button, PageHero } from '../components/ui'
+import { Button, Photo, PageHero, Reveal } from '../components/ui'
 import { Spotlight } from '../components/Spotlight'
 import { INDUSTRIES } from '../data/industries'
 import { icon } from '../components/icons'
@@ -22,7 +22,7 @@ export default function Industries() {
   return (
     <>
       <Seo meta={PAGES[2]} />
-      <PageHero eyebrow="Industries" title={<>Technology for <span className="accent">your sector.</span></>} lead="Tap a sector to see example use cases.">
+      <PageHero image="towers" eyebrow="Industries" title={<>Technology for <span className="accent">your sector.</span></>} lead="Tap a sector to see example use cases.">
         <Button to="/contact" variant="primary">Discuss Your Project</Button>
       </PageHero>
       <section className="bg-white py-12 sm:py-20">
@@ -36,7 +36,7 @@ export default function Industries() {
             ))}
           </div>
         </div>
-        <motion.div layout className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <AnimatePresence mode="popLayout">
           {list.map((x, i) => {
             const Icon = icon(x.icon)
@@ -61,6 +61,22 @@ export default function Industries() {
           })}
           </AnimatePresence>
         </motion.div>
+      </section>
+      <section className="bg-white pb-16 sm:pb-24">
+        <div className="container-x grid gap-4 sm:grid-cols-3">
+          <Reveal><Photo name="dashboard" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Insight</p><p className="mt-1 text-xl">Data & analytics</p></div>
+          </Photo></Reveal>
+          <Reveal><Photo name="tablet" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Experience</p><p className="mt-1 text-xl">Mobile & web</p></div>
+          </Photo></Reveal>
+          <Reveal><Photo name="lab" className="h-56 sm:h-72 rounded-3xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/85 via-midnight-900/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white"><p className="eyebrow text-volt-300">Operations</p><p className="mt-1 text-xl">Engineering</p></div>
+          </Photo></Reveal>
+        </div>
       </section>
     </>
   )

@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTra
 import { ArrowUpRight } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { PAGES } from '../config/seo'
-import { Button, Reveal, SectionHeading } from '../components/ui'
+import { Button, Photo, Reveal, SectionHeading } from '../components/ui'
 import { useChat } from '../components/ChatContext'
 import { Spotlight } from '../components/Spotlight'
 import { NetworkCanvas } from '../components/NetworkCanvas'
@@ -198,6 +198,21 @@ export default function Home() {
         <div className="container-x relative">
           <Reveal><SectionHeading tone="dark" eyebrow="How we work" title={<>Six steps, <span className="accent">no surprises.</span></>} lead="From the first conversation to long-term support." /></Reveal>
           <Reveal className="mt-12"><Process /></Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white pb-20 sm:pb-28">
+        <div className="container-x"><Reveal><SectionHeading eyebrow="Who we build for" title={<>Startups to <span className="accent-dark">institutions.</span></>} /></Reveal></div>
+        <div className="container-x mt-10 grid gap-4 md:grid-cols-3">
+          {[['team-table', 'Startups & SMEs', 'Ship faster', '/industries'], ['towers', 'Enterprises', 'Scale with confidence', '/industries'], ['documents', 'Government', 'Delivery with rigor', '/government-tenders']].map(([n, t, sub, to]) => (
+            <Reveal key={n}><Link to={to} className="block">
+              <Photo name={n} className="h-72 rounded-3xl sm:h-96">
+                <div className="absolute inset-0 bg-gradient-to-t from-midnight-900/90 via-midnight-900/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white"><span><span className="eyebrow block text-volt-300">{sub}</span><span className="mt-1 block text-2xl">{t}</span></span>
+                  <span className="grid size-10 place-items-center rounded-full ring-1 ring-white/30 transition-all group-hover:bg-white group-hover:text-midnight-900"><ArrowUpRight className="size-4" aria-hidden /></span></div>
+              </Photo>
+            </Link></Reveal>
+          ))}
         </div>
       </section>
 
