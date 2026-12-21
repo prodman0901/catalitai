@@ -27,18 +27,41 @@ function WorkArt({ id, color }: { id: string; color: string }) {
       </svg>
     )
   }
-  const alt = id === 'scan2fit'
+  if (id === 'verte') {
+    return (
+      <svg viewBox="0 0 320 120" className="h-full w-full" aria-hidden>
+        <rect x="20" y="14" width="150" height="100" rx="10" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)" />
+        <rect x="20" y="14" width="150" height="16" rx="10" fill="rgba(255,255,255,.1)" />
+        {[0, 1, 2].map((k) => <circle key={k} cx={32 + k * 9} cy="22" r="2.5" fill="#fff" fillOpacity=".5" />)}
+        <rect x="32" y="44" width="70" height="8" rx="4" fill="#fff" fillOpacity=".3" /><rect x="32" y="60" width="50" height="6" rx="3" fill="#fff" fillOpacity=".18" />
+        <rect x="32" y="82" width="46" height="18" rx="9" fill={color} fillOpacity=".9" />
+        <rect x="236" y="-4" width="48" height="22" rx="6" fill="rgba(255,255,255,.18)" /><rect x="236" y="102" width="48" height="22" rx="6" fill="rgba(255,255,255,.18)" />
+        <circle cx="260" cy="60" r="38" fill="#0b1030" stroke="rgba(255,255,255,.5)" strokeWidth="3" />
+        <circle cx="260" cy="60" r="31" fill={`${color}22`} stroke={color} strokeOpacity=".6" />
+        {Array.from({ length: 12 }).map((_, k) => <line key={k} x1="260" y1="33" x2="260" y2={k % 3 === 0 ? 38 : 36} stroke="#fff" strokeOpacity=".7" strokeWidth={k % 3 === 0 ? 2 : 1} transform={`rotate(${k * 30} 260 60)`} />)}
+        <line x1="260" y1="60" x2="260" y2="42" stroke="#fff" strokeWidth="3" strokeLinecap="round" transform="rotate(40 260 60)" />
+        <g style={{ transformOrigin: '260px 60px' }}>
+          <line x1="260" y1="60" x2="260" y2="36" stroke={color} strokeWidth="2" strokeLinecap="round" />
+          {!reduce && <animateTransform attributeName="transform" type="rotate" from="0 260 60" to="360 260 60" dur="8s" repeatCount="indefinite" />}
+        </g>
+        <circle cx="260" cy="60" r="3.5" fill="#fff" />
+      </svg>
+    )
+  }
+  // scan2fit: health mobile app
   return (
     <svg viewBox="0 0 320 120" className="h-full w-full" aria-hidden>
-      <rect x="50" y="10" width="220" height="120" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)" />
-      <rect x="50" y="10" width="220" height="18" rx="12" fill="rgba(255,255,255,.1)" />
-      {[0, 1, 2].map((k) => <circle key={k} cx={63 + k * 10} cy="19" r="2.5" fill="#fff" fillOpacity=".5" />)}
-      <motion.rect x="64" y="38" width={alt ? 60 : 92} height="40" rx="8" fill={`${color}55`} stroke={color} {...pulse(0)} />
-      <motion.rect x={alt ? 132 : 164} y="38" width={alt ? 124 : 92} height="10" rx="5" fill="#fff" fillOpacity=".25" {...pulse(0.4)} />
-      <motion.rect x={alt ? 132 : 164} y="56" width={alt ? 90 : 64} height="8" rx="4" fill="#fff" fillOpacity=".18" {...pulse(0.8)} />
-      <motion.rect x={alt ? 132 : 164} y="70" width={alt ? 70 : 78} height="8" rx="4" fill="#fff" fillOpacity=".18" {...pulse(1.2)} />
-      {[0, 1, 2].map((k) => <motion.rect key={k} x={64 + k * 66} y="88" width="58" height="24" rx="7" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.2)" {...pulse(0.3 * k)} />)}
-      {!reduce && <motion.rect x="56" y="30" width="208" height="2" fill={color} animate={{ y: [30, 118, 30] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} opacity=".7" />}
+      <rect x="112" y="-6" width="96" height="140" rx="16" fill="#0b1030" stroke="rgba(255,255,255,.4)" strokeWidth="2" />
+      <rect x="150" y="2" width="20" height="4" rx="2" fill="#fff" fillOpacity=".3" />
+      <path d="M160 40c-6-9-20-3-14 8 4 7 14 12 14 12s10-5 14-12c6-11-8-17-14-8z" fill={color} fillOpacity=".9" transform="translate(0 -4)" />
+      <path d="M124 82 h18 l6 -12 l8 22 l7 -16 l5 6 h28" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="200" strokeDashoffset="0">
+        {!reduce && <animate attributeName="stroke-dashoffset" values="200;0;0;-200" keyTimes="0;0.5;0.8;1" dur="3s" repeatCount="indefinite" />}
+      </path>
+      <rect x="126" y="100" width="68" height="8" rx="4" fill="#fff" fillOpacity=".2" />
+      {[[40, 30], [262, 28], [50, 92], [270, 88]].map(([x, y], k) => (
+        <motion.circle key={k} cx={x} cy={y} r="6" fill={color} fillOpacity=".5" {...pulse(k * 0.5)} />
+      ))}
+      <path d="M52 32 L112 56 M250 30 L208 56 M60 90 L114 76 M258 86 L208 76" stroke={color} strokeOpacity=".4" strokeDasharray="3 5" fill="none" />
     </svg>
   )
 }
@@ -57,7 +80,7 @@ export function WorkGrid() {
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="text-2xl">{w.name}</h3>
-              {'note' in w && <p className="mt-1 text-sm text-white/60">{w.note}</p>}
+              <p className="mt-1 text-sm text-white/60">{w.note}</p>
               <span className="mt-auto flex items-center justify-between pt-6 text-sm text-white/60 group-hover:text-white">
                 {w.host}
                 <span className="grid size-9 place-items-center rounded-full ring-1 ring-white/20 transition-all group-hover:bg-white group-hover:text-midnight-900"><ArrowUpRight className="size-4" aria-hidden /></span>
