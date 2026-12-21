@@ -77,3 +77,7 @@ Optional, cookieless (Plausible or Umami). Set `VITE_ANALYTICS_*`. Events: `cta_
 - [ ] Add analytics provider; submit `sitemap.xml` to Google Search Console.
 - [ ] Replace text logo with official asset if/when available; add LinkedIn URL.
 - [ ] Review all copy: it describes capabilities only; no clients, certifications or statistics are claimed.
+
+## Built-in analytics (no setup)
+
+The site counts page views, sessions, new visitors, sources, devices and CTA/chat events using anonymous counters (`website/src/lib/counter.ts`, no cookies, no personal data, respects Do Not Track). View them at `/stats` (not linked or indexed). Visiting `/stats` once in a browser excludes that browser from counts. Counters are public and indicative only; for audited analytics set `VITE_ANALYTICS_*` (Plausible/Umami).

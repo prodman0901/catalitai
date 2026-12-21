@@ -7,6 +7,9 @@ import { ScrollProgress } from './components/ScrollProgress'
 import { ChatLauncher } from './components/ChatLauncher'
 import { ChatProvider } from './components/ChatContext'
 import Home from './pages/Home'
+import { pageView } from './lib/counter'
+
+const Stats = lazy(() => import('./pages/Stats'))
 
 const Services = lazy(() => import('./pages/Services'))
 const Industries = lazy(() => import('./pages/Industries'))
@@ -24,6 +27,7 @@ function ScrollManager() {
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [pathname, hash])
+  useEffect(() => { pageView(pathname) }, [pathname])
   return null
 }
 
@@ -44,6 +48,7 @@ export default function App() {
             <Route path="/government-tenders" element={<Government />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/stats" element={<Stats />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
          </motion.div>

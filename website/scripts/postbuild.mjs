@@ -31,6 +31,8 @@ for (const p of PAGES) {
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'index.html'), render(p))
 }
+mkdirSync(join(dist, 'stats'), { recursive: true })
+writeFileSync(join(dist, 'stats', 'index.html'), render({ path: '/stats', title: 'Stats | Catalit AI', description: 'Site statistics.' }, { noindex: true }))
 writeFileSync(join(dist, '404.html'), render(NOT_FOUND_META, { noindex: true }))
 
 const today = new Date().toISOString().slice(0, 10)

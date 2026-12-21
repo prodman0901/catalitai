@@ -1,8 +1,10 @@
 /**
  * Optional, privacy-friendly analytics (Plausible or Umami – both cookieless).
  * Nothing loads unless VITE_ANALYTICS_PROVIDER and VITE_ANALYTICS_SRC are set.
- * Events: page views (provider default), cta_click, form_start, form_submit, form_error.
+ * Events: cta_click, chat_start, chat_submit, chat_error. Also mirrored to the built-in anonymous counters (see counter.ts, /stats).
  */
+import { hit } from './counter'
+
 type Props = Record<string, string | number | boolean>
 declare global {
   interface Window {
@@ -32,6 +34,7 @@ export function initAnalytics() {
 }
 
 export function track(event: string, props: Props = {}) {
+  hit(event)
   try {
     if (provider === 'plausible') window.plausible?.(event, { props })
     else if (provider === 'umami') window.umami?.track(event, props)
